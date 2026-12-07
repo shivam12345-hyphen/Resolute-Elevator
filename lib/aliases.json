@@ -1,0 +1,17 @@
+{
+  "/about-us/quality": "/about-us__trashed/quality",
+  "/about-us/safety": "/about-us__trashed/safety",
+  "/about-us/service": "/about-us__trashed/service",
+  "/about-us/project-management": "/about-us__trashed/project-management",
+  "/about-us/cost-savings": "/about-us__trashed/cost-savings",
+  "/architects-portal": "/professionals/architects",
+  "/developer-owner": "/professionals/developer-owner",
+  "/contact": "/contact-us",
+  "/drawings": "/drawings-2/all-drawings",
+  "/traction-elevator-drawings": "/drawings-traction",
+  "/project": "/projects",
+  "/products/commercial-elevators/hydraulic-elevators": "/products/res-hydraulic-elevators",
+  "/products/commercial-elevators/modernizations": "/products/elevator-modernization",
+  "/products/modular-elevator-systems": "/products/resolute-elevator-system",
+  "/products/resolute-elevator-system-2": "/products/elevator-modernization"
+}

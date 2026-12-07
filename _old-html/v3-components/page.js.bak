@@ -1,0 +1,241 @@
+import Image from 'next/image';
+import Reveal from '../components/Reveal';
+import Nav from '../components/Nav';
+import HeroCard from '../components/HeroCard';
+import Carousel from '../components/Carousel';
+import Picker from '../components/Picker';
+import ContactForm from '../components/ContactForm';
+import {
+  HERO, IMG, UP, PHONE, EMAIL, ADDRESS, LOGO_WHITE, ticker, services, stats, steps, deliverables,
+  projects, serviceSteps, audiences, faqs, posts, badges, certs,
+} from '../components/data';
+
+const n = (i) => String(i + 1).padStart(2, '0');
+
+export default function Home() {
+  return (
+    <main id="top">
+      <Nav />
+
+      {/* HERO (kept) */}
+      <section className="hero">
+        <Image className="hero-img" src={HERO} alt="Crane lifting a factory-built Resolute Elevator hoistway into place at sunset" fill priority quality={95} sizes="100vw" />
+        <div className="hero-shade" />
+        <div className="hero-in">
+          <div className="hero-l">
+            <span className="badge"><i className="dot" /> Welcome to Resolute Elevator</span>
+            <h1 aria-label="Innovative Elevator Solutions">{['Innovative', 'Elevator', 'Solutions'].map((w, i) => (<span className="w" key={w} aria-hidden="true"><span className={w === 'Elevator' ? 'y' : ''} style={{ '--i': i }}>{w}</span></span>))}</h1>
+            <p>The factory-built Resolute Elevator System installs in days, not months. We are an industry leader in new installations, modernizations, and elevator maintenance, with a focus on quality, innovation, and simplicity.</p>
+            <div className="cta-row">
+              <a className="btn y" href="#systems">Resolute Design Studio ↗</a>
+              <a className="btn glass" href="#projects">View Projects →</a>
+            </div>
+          </div>
+          <HeroCard />
+        </div>
+        <div className="trust">
+          <div>{badges.map((b) => <span key={b}>{b}</span>)}</div>
+        </div>
+      </section>
+
+      {/* TICKER */}
+      <div className="ticker"><div>{[...ticker, ...ticker, ...ticker, ...ticker].map((t, i) => <span key={i}>{t}</span>)}</div></div>
+
+      {/* ABOUT */}
+      <section className="sec" id="about">
+        <div className="wrap">
+          <Reveal className="label">About Resolute</Reveal>
+          <Reveal as="h2" className="stmt">
+            We are a factory-built elevator company in Burlington, NC, <span>redefining how elevators are designed, manufactured, and delivered.</span>
+          </Reveal>
+          <div className="about-grid">
+            <Reveal className="about-img">
+              <Image src={`${UP}/2024/10/Service-Team.jpg`} alt="The Resolute Elevator service team" fill sizes="(max-width:900px) 100vw, 45vw" />
+              <span className="cap">Resolute service team</span>
+            </Reveal>
+            <Reveal className="about-txt" delay={100}>
+              <p>Our factory-built modular systems help architects, developers, contractors, and owners simplify construction, improve coordination, and gain confidence in their projects. Experience quality, experience innovation, experience simplicity.</p>
+              <p>Our team is a field leader, ready to provide high-quality solutions, with fair and friendly service from the first call to the last inspection.</p>
+              <a className="btn dark" href="#contact">Schedule Consultation →</a>
+            </Reveal>
+          </div>
+          <div className="stats">
+            {stats.map(([big, unit, t, d], i) => (
+              <Reveal className="stat" key={t} delay={i * 80}>
+                <b>{big}{unit && <small>{unit}</small>}</b><h4>{t}</h4><p>{d}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES CAROUSEL */}
+      <section className="sec nopt" id="systems">
+        <div className="wrap">
+          <Reveal className="label">Systems &amp; services</Reveal>
+          <Reveal as="h2" className="h2">Faster. Easier. Better. <span>Built Resolute.</span></Reveal>
+          <Reveal as="p" className="sub">Resolute Modular Elevator Systems are factory-built and engineered for faster, easier delivery, built “from the tower up.”</Reveal>
+        </div>
+        <Carousel count={services.length}>
+          {services.map((s, i) => (
+            <a className="cc" href="#contact" key={s.t}>
+              <div className="cc-img"><Image src={s.img} alt={s.t} fill quality={85} sizes="400px" /><span className="cc-n">{n(i)}</span></div>
+              <div className="cc-b"><h3>{s.t}</h3><span className="tag">{s.tag}</span><p>{s.d}</p><span className="link-arrow">View more →</span></div>
+            </a>
+          ))}
+        </Carousel>
+      </section>
+
+      {/* PROCESS */}
+      <section className="sec dark-sec" id="process">
+        <div className="wrap proc">
+          <div>
+            <Reveal className="label">How it works</Reveal>
+            <Reveal as="h2" className="h2">You see the drawings before you see the crane</Reveal>
+            <ol className="steps">
+              {steps.map(([t, d], i) => (
+                <Reveal as="li" key={t} delay={i * 70}><span>{n(i)}</span><div><h4>{t}</h4><p>{d}</p></div></Reveal>
+              ))}
+            </ol>
+          </div>
+          <Reveal className="report" delay={120}>
+            <div className="rp-h"><b>Resolute Design Studio</b><span>Resources</span></div>
+            {deliverables.map(([t, d]) => (
+              <div className="rp-r" key={t}><div><b>{t}</b><span>{d}</span></div><i>↗</i></div>
+            ))}
+            <a className="btn y" href="#contact">Start with a consult →</a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* SYSTEMS PICKER */}
+      <section className="sec">
+        <div className="wrap">
+          <Reveal className="label">Systems library</Reveal>
+          <Reveal as="h2" className="h2">Three systems, <span>compared honestly</span></Reveal>
+          <Reveal as="p" className="sub">Every system has a best use. Here is how they stack up, before anyone tries to sell you one.</Reveal>
+          <Reveal delay={100}><Picker /></Reveal>
+        </div>
+      </section>
+
+      {/* PROJECTS CAROUSEL */}
+      <section className="sec nopt" id="projects">
+        <div className="wrap head">
+          <div>
+            <Reveal className="label">Recent work</Reveal>
+            <Reveal as="h2" className="h2">Explore our diverse range of projects</Reveal>
+            <Reveal as="p" className="sub">The system suits low- or mid-rise projects, and the team also handles modernizations.</Reveal>
+          </div>
+          <a className="btn dark" href="#contact">View all projects →</a>
+        </div>
+        <Carousel count={projects.length}>
+          {projects.map((p) => (
+            <a className="cc wide" href="#contact" key={p.t}>
+              <div className={`cc-img ${p.img ? '' : 'plain'}`}>
+                {p.img ? <Image src={p.img} alt={p.t} fill quality={85} sizes="560px" /> : <Image className="plogo" src={LOGO_WHITE} alt="Resolute Elevator" width={220} height={144} />}
+              </div>
+              <div className="cc-b"><span className="tag">{p.tag} · {p.meta}</span><h3>{p.t}</h3><p>{p.d}</p><span className="link-arrow">Read the project notes →</span></div>
+            </a>
+          ))}
+        </Carousel>
+      </section>
+
+      {/* LUNCH & LEARN / SERVICE */}
+      <section className="sec nopt">
+        <div className="wrap">
+          <div className="storm">
+            <Reveal>
+              <div className="label">Service calls</div>
+              <h2 className="h2">Elevator out of service? Do these three things first.</h2>
+              <a className="btn y" href="tel:+19199030189">Call service: {PHONE}</a>
+            </Reveal>
+            <ol>
+              {serviceSteps.map(([t, d], i) => (
+                <Reveal as="li" key={t} delay={i * 80}><span>{n(i)}</span><div><h4>{t}</h4><p>{d}</p></div></Reveal>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* WHO WE SERVE */}
+      <section className="sec nopt">
+        <div className="wrap">
+          <Reveal className="label">Who we serve</Reveal>
+          <Reveal as="h2" className="h2">How is Resolute Elevator different? <span>Why we are your best choice for elevators.</span></Reveal>
+          <div className="aud">
+            {audiences.map(([t, d, img], i) => (
+              <Reveal className="aud-c" key={t} delay={i * 70}>
+                <div className="aud-img"><Image src={img} alt={t} fill quality={85} sizes="(max-width:900px) 100vw, 25vw" /><span>{n(i)}</span></div>
+                <h4>{t}</h4><p>{d}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="certs">{certs.map((c) => <span key={c.alt}><img src={c.src} alt={c.alt} loading="lazy" /></span>)}</Reveal>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="sec nopt">
+        <div className="wrap faq-wrap">
+          <div>
+            <Reveal className="label">Questions</Reveal>
+            <Reveal as="h2" className="h2">Frequently <span>asked questions</span></Reveal>
+            <Reveal as="p" className="sub">Something else? Call <a className="u" href="tel:+19199030189">{PHONE}</a>.</Reveal>
+          </div>
+          <Reveal className="faq" delay={100}>
+            {faqs.map(([q, a]) => <details key={q}><summary>{q}<i /></summary><p>{a}</p></details>)}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* JOURNAL */}
+      <section className="sec nopt" id="journal">
+        <div className="wrap">
+          <div className="head">
+            <div><Reveal className="label">Resources</Reveal><Reveal as="h2" className="h2">Articles &amp; blog posts</Reveal></div>
+            <a className="btn ghost" href="#">All posts →</a>
+          </div>
+          <div className="posts">
+            {posts.map(([t, c, img], i) => (
+              <Reveal as="a" href="#" className="post" key={t} delay={i * 70}>
+                <div className="post-img"><Image src={img} alt={t} fill sizes="(max-width:900px) 100vw, 25vw" /></div>
+                <span className="tag">{c}</span><h4>{t}</h4><span className="link-arrow">Read more →</span>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section className="sec nopt" id="contact">
+        <div className="wrap contact">
+          <Reveal>
+            <div className="label">Let&apos;s build together</div>
+            <h2 className="h2">Let&apos;s build together! <span>Great products and great customer service.</span></h2>
+            <div className="cinfo">
+              <a href="tel:+19199030189"><small>Call</small>{PHONE}</a>
+              <a href={`mailto:${EMAIL}`}><small>Email</small>{EMAIL}</a>
+              <span><small>Factory &amp; office</small>{ADDRESS}</span>
+            </div>
+            <Image className="team" src={`${IMG}/Team-Cut-Out-Fixed.png`} alt="The Resolute Elevator team" width={640} height={480} sizes="(max-width:900px) 90vw, 40vw" />
+          </Reveal>
+          <Reveal className="fcard" delay={100}><h3>Schedule Consult</h3><ContactForm /></Reveal>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="foot">
+        <div className="wrap">
+          <div className="fg">
+            <div><a href="#top" aria-label="Resolute Elevator"><img className="flogo" src={LOGO_WHITE} alt="Resolute Elevator" width="150" height="98" /></a><p>Our team stands behind every installation with ongoing support, maintenance, and service.</p></div>
+            <div><h5>Services</h5><a href="#systems">Elevator Modernization</a><a href="#systems">Elevator Maintenance</a><a href="#systems">The Pros</a></div>
+            <div><h5>Company</h5><a href="#systems">Products</a><a href="#journal">Resolute Elevator Blog</a><a href="#">FAQs</a><a href="#">Employment Opportunities</a></div>
+            <div><h5>Contact</h5><a href="tel:+19199030189">{PHONE}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a><span>{ADDRESS}</span></div>
+          </div>
+          <div className="fb"><span>© 2026 Resolute Elevator. All Rights Reserved.</span><span className="soc"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">X</a><a href="#">LinkedIn</a></span></div>
+        </div>
+      </footer>
+    </main>
+  );
+}

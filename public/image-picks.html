@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resolute Elevator — photo picks (4K originals)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:#0b0b0c;color:#f2f0eb;padding:40px clamp(16px,4vw,56px) 80px}
+h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;font-weight:700}
+p.lead{color:#9da1a8;margin:10px 0 34px;max-width:70ch;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px}
+.card{background:#141416;border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:16/9;background:#1b1b1e;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.n{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 13px;font-weight:800;font-size:14px}
+.tag{position:absolute;right:14px;top:14px;background:#F5C53D;color:#141517;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12px;letter-spacing:.04em}
+.b{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.b strong{font-size:17px;letter-spacing:-.01em}
+.b small{display:block;color:#9da1a8;font-size:13px;margin-top:3px}
+.b a{color:#141517;background:#f2f0eb;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.b a:hover{background:#F5C53D}
+.res{display:inline-block;margin-left:8px;color:#F5C53D;font-weight:800}
+</style></head><body>
+<h1>Resolute Elevator photo picks</h1>
+<p class="lead">Full-resolution originals from the official Resolute Elevator website, 2.9K to nearly 7K pixels wide. Tell me the numbers you like and where each should go (hero, products, projects, CTA). I will optimize them so the page stays fast.</p>
+<div class="grid" id="g"></div>
+<script>
+const B='https://resoluteelevator.com/wp-content/uploads/';
+const L=[
+['2025/11/Hitt-Fixed-3','',6960,3904,'IN USE: HERO'],
+['2025/11/Hitt-Fixed-9','',4896,2746],
+['2026/10/Hawthorn-Fix-1','',4000,1848],
+['2026/04/Before-2','',4032,3024],
+['2025/09/Warning-Light','',3600,2400],
+['2025/11/Hitt-Fixed-10','',3600,2019],
+['2025/11/Hitt-Fixed-11','',3600,2019],
+['2025/11/Hitt-Fixed-12','',3600,2019],
+['2026/05/Hitt-Fixed-13','',3600,2019],
+['2025/08/WT-Grant-4','',3600,2019],
+['2025/08/WT-Grant-5','',3600,2019],
+['2026/01/Hydraulic-Placed','',3000,1683],
+['2025/11/Hitt-Fixed-8','',2880,1615,'IN USE: CTA BAND']
+];
+const g=document.getElementById('g');
+L.forEach(([p,t,w,h,use],i)=>{
+  const name=p.split('/').pop();
+  const k=w>=3800?'4K+':'3K';
+  g.insertAdjacentHTML('beforeend',`<article class="card"><div class="ph"><img loading="lazy" src="${B}${p}-scaled.jpg" alt="Resolute Elevator photo ${i+1}"><span class="n">#${i+1}</span>${use?`<span class="tag">${use}</span>`:''}</div><div class="b"><div><strong>#${i+1}<span class="res">${k}</span></strong><small>${name}.jpg &middot; ${w} &times; ${h}px</small></div><a href="${B}${p}.jpg" target="_blank" rel="noopener">Open full size</a></div></article>`);
+});
+</script></body></html>

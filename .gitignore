@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules
+.next
+out
+
+# secrets and local settings (copy .env.example to .env.local)
+.env
+.env.local
+.env.*.local
+
+# logs and OS files
+*.log
+.DS_Store
+npm-debug.log*
+
+# media copied by `npm run media` (large; re-created by the script)
+# public/media
