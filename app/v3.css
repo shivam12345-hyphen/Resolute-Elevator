@@ -119,7 +119,7 @@
 .v3 .pick-body dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
 .v3 .pick-body dt{color:var(--mut)}
 .v3 .pick-body dd{font-weight:700;text-align:right}
-.v3 .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.v3 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .v3 .storm{background:var(--y);border-radius:36px;padding:70px;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
 .v3 .storm .label{color:rgba(20,21,23,.65)}
 .v3 .storm .h2{margin-bottom:30px;font-size:clamp(32px,4vw,58px)}
@@ -370,3 +370,28 @@ html[data-theme=dark] .v3 .ticker{background:#F5C53D;color:#141517}
   .v3 .hero p{margin:14px 0 20px}
   .v3 .hero .btn{padding:12px 22px}
 }
+
+/* ribbon: a bit thicker, with a small gap under the hero */
+.v3 .ticker{margin-top:14px;padding:15px 0}
+.v3 .ticker div{font-size:clamp(16px,1.4vw,20px)}
+@media(max-width:560px){.v3 .ticker{margin-top:10px;padding:12px 0}}
+
+/* pinned blocks grow with the screen height so they fill it (no empty strip underneath); centred when there is spare room */
+.v3 .car[data-pin] .cc-img{aspect-ratio:auto;height:clamp(190px,calc(100svh - 472px),440px)}
+.v3 .pick[data-pin] .pick-img{min-height:clamp(300px,calc(100svh - 228px),780px)}
+.v3 .pick[data-pin] .pick-body{justify-content:center}
+
+/* ---------- homepage buttons follow the same system as the rest of the site ---------- */
+.v3 .btn,.v3 .btn.sm{box-sizing:border-box;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;font-size:15px;font-weight:700;line-height:1.2;border:1.5px solid transparent;border-radius:999px;white-space:nowrap}
+.v3 .btn.ghost{border-color:var(--ink)}
+.v3 .btn.glass{border-color:rgba(255,255,255,.4)}
+html[data-theme=dark] .v3 .btn.ghost{border-color:rgba(255,255,255,.55)}
+.v3 .btn.ghost:hover{background:var(--ink);color:#fff}
+html[data-theme=dark] .v3 .btn.ghost:hover{background:#F2F0EB;color:#141517}
+.v3 .btn.glass:hover{background:#fff;color:#141517}
+/* the email field in the hero card is the same height as a button */
+.v3 .pill{box-sizing:border-box;height:52px;min-height:52px;padding:0 4px 0 22px}
+.v3 .pill input{font-size:15px}
+.v3 .go{flex:none;width:44px;height:44px;display:grid;place-items:center;line-height:1;transition:transform .25s}
+.v3 .go:hover{transform:scale(1.06)}
+.v3 .seg button{min-height:38px;padding:0 16px;font-size:14px;font-weight:600}

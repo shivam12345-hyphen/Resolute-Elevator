@@ -15,3 +15,12 @@ npm-debug.log*
 
 # media copied by `npm run media` (large; re-created by the script)
 # public/media
+
+# TypeScript
+next-env.d.ts
+*.tsbuildinfo
+
+# local leftovers
+_old-html/
+resolute-typescript-update.zip
+apply-typescript-update.sh

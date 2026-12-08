@@ -51,7 +51,7 @@ const dest = (rel) => {
   if (!full.startsWith(OUT + sep)) throw new Error(`unsafe path: ${rel}`);
   return full;
 };
-const have = (rel) => { try { return statSync(dest(rel)).size > 0; } catch (e) { return false; } };
+const have = (rel) => { try { return statSync(dest(rel)).size > 0; } catch { return false; } };
 
 async function get(rel) {
   const url = `${FROM}/wp-content/uploads/${rel}`;

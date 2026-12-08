@@ -1,0 +1,44 @@
+import './globals.css';
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import { SITE_NAME, SITE_URL, NOINDEX } from '@/lib/site';
+
+const TITLE = 'Resolute Elevator | Innovative Elevator Solutions in Burlington, NC';
+const DESCRIPTION =
+  'Commercial elevator company in Burlington, NC, offering factory-built modular systems, modernization, and service.';
+const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: 'Resolute Elevator: Innovative Elevator Solutions' };
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_US', url: '/', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
+  robots: NOINDEX ? { index: false, follow: false } : { index: true, follow: true },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F3F1EC' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{var t=localStorage.getItem('re-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}" }} />
+        <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>
+        {children}
+      </body>
+    </html>
+  );
+}

@@ -889,7 +889,7 @@ html[data-theme=dark] .fbh{--fb-pn:#0B0B0C}
 .fb-big em{font-style:normal;color:var(--soft)}
 .fb-sub{color:var(--mut);font-size:17px;max-width:560px;margin-top:20px}
 .fb-sub-r{max-width:440px;margin-top:0}
-.fb-row{display:flex;justify-content:space-between;gap:40px;margin-top:50px;align-items:end;flex-wrap:wrap}
+.fb-row{display:flex;justify-content:space-between;gap:40px;margin-top:50px;align-items:flex-end;flex-wrap:wrap}
 .fb-row p{max-width:560px;color:var(--mut);font-size:17px}
 .fb-vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:60px}
 .fb-val{background:var(--card);border-radius:var(--fb-rad);padding:30px}
@@ -908,10 +908,10 @@ html[data-theme=dark] .fb-dk{border:1px solid rgba(255,255,255,.08)}
 .fb-card h3{font-size:26px;letter-spacing:-.04em;font-weight:500;line-height:1.1;margin:auto 0 12px;color:inherit}
 .fb-card p{color:#B9BBC0;font-size:14px}
 .fb-more{display:block;margin-top:20px;font-weight:700;font-size:14px}
-.fb-diff{display:flex;justify-content:space-between;gap:60px;flex-wrap:wrap;align-items:end}
+.fb-diff{display:flex;justify-content:space-between;gap:60px;flex-wrap:wrap;align-items:flex-end}
 .fb-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
 .fb-badges span{background:var(--card);border-radius:999px;padding:12px 20px;font-weight:700;font-size:13px}
-.fb-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.fb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .fb-projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px}
 .fb-proj{background:var(--card);border-radius:var(--fb-rad);padding:32px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:background .3s,color .3s,translate .3s,opacity .8s,transform .8s}
 .fb-proj .fb-n{color:var(--mut)}
@@ -958,3 +958,70 @@ html[data-theme=dark] .fb-dk{border:1px solid rgba(255,255,255,.08)}
 
 /* no focus outlines anywhere */
 :focus,:focus-visible{outline:none}
+
+/* ---------- one button system: the same height, shape, type and hover on every page ---------- */
+.btn{box-sizing:border-box;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border:1.5px solid transparent;border-radius:999px;font-size:15px;font-weight:700;line-height:1.2;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{min-height:52px;padding:12px 26px;font-size:15px}
+.btn.ghost{border-color:var(--ink)}
+.btn.glass{border-color:rgba(255,255,255,.4)}
+.sn-cta{box-sizing:border-box;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;line-height:1.2;white-space:nowrap}
+.sn-panel .sn-cta{min-height:52px;padding:0 22px}
+
+/* ---------- inner pages: galleries never leave one picture alone in the last row ---------- */
+.gal.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){
+  .gal.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal.g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+  .gal.g3,.gal.g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .gal.g3,.gal.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal>:last-child:nth-child(odd):not(:only-child){grid-column:1/-1}
+  .gal>:last-child:nth-child(odd):not(:only-child) .gal-i{aspect-ratio:16/9}
+}
+
+/* ---------- inner page heroes: no big empty dark area above the title ---------- */
+.ph{min-height:clamp(300px,44svh,460px)}
+.ph.no-img{min-height:clamp(250px,32svh,330px)}
+.ph-in{padding-top:clamp(84px,10vh,120px)}
+.ph.no-img .ph-in{padding-top:clamp(64px,8vh,92px)}
+@media(max-width:1000px){
+  .ph{min-height:clamp(260px,38svh,380px)}
+  .ph.no-img{min-height:clamp(210px,28svh,280px)}
+  .ph-in{padding:84px 20px 34px}
+  .ph.no-img .ph-in{padding-top:60px}
+}
+
+/* ---------- last rows: no single card left on its own ---------- */
+@media(min-width:701px){
+  /* five cards: three on top, the other two centred underneath */
+  .cds.n5{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cds.n5>*{grid-column:span 2}
+  .cds.n5>:nth-child(4){grid-column:2/span 2}
+  .cds.n5>:nth-child(5){grid-column:4/span 2}
+}
+/* an odd number of projects: the last one spans the full row */
+@media(min-width:701px){
+  .pj-grid.all>.pj:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2.4/1}
+}
+@media(min-width:521px) and (max-width:700px){
+  .pj-grid.all>.pj:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}
+}
+
+/* two-column tables (name + link/download) fit the screen instead of scrolling sideways */
+.tbl.c2 table{min-width:0}
+.tbl.c2 td:last-child,.tbl.c2 th:last-child{white-space:nowrap}
+
+/* inner page heroes: breadcrumb always the same distance under the menu, title block anchored to the bottom */
+.ph{align-items:stretch}
+.ph-in{display:flex;flex-direction:column}
+.ph-in,.ph.no-img .ph-in{padding-top:90px}
+.ph-in .crumbs{margin-bottom:auto;padding-bottom:24px}
+.ph.no-img{min-height:clamp(290px,34svh,340px)}
+@media(max-width:1000px){
+  .ph-in,.ph.no-img .ph-in{padding-top:90px}
+  .ph.no-img{min-height:clamp(250px,30svh,300px)}
+}

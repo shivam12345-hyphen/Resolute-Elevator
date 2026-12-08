@@ -1,6 +1,6 @@
 # Resolute Elevator
 
-The Resolute Elevator website, built with Next.js 15 (App Router) and React 19. No database, no CMS:
+The Resolute Elevator website, built with Next.js 15 (App Router), React 19 and TypeScript. No database, no CMS:
 all pages are generated from the files in `content/`.
 
 ```
@@ -8,6 +8,9 @@ npm install
 npm run dev            # http://localhost:3000, reloads as you edit
 npm run build          # production build (checks types and compiles every page)
 npm start              # serve the production build on http://localhost:3000
+npm run typecheck      # TypeScript, strict mode
+npm run lint           # ESLint (Next.js core-web-vitals + TypeScript rules)
+npm run check          # typecheck + lint + build, run this before every deploy
 npm run smoke          # smoke test of a running site (see below)
 ```
 
@@ -17,16 +20,17 @@ Needs Node 20.9 or newer (`.nvmrc` pins 22).
 
 | Folder | What is in it |
 | --- | --- |
-| `app/page.js` | The homepage (every section, in order). |
-| `app/[...slug]/page.js` | Every other page: it looks the URL up in `content/` and renders its blocks. |
+| `app/page.tsx` | The homepage (every section, in order). |
+| `app/[...slug]/page.tsx` | Every other page: it looks the URL up in `content/` and renders its blocks. |
 | `content/index.json`, `content/pages/*.json` | The text, images and links of all 80 inner pages (copied from the original site). |
 | `components/` | Nav, footer, forms, scroll effects, and the block renderers. |
-| `components/data.js` | Homepage copy, navigation menu, phone number and e-mail address. |
+| `components/data.ts` | Homepage copy, navigation menu, phone number and e-mail address. |
+| `lib/types.ts` | The shapes of the content (blocks, pages, sections) that the whole site is typed against. |
 | `lib/aliases.json` | Old or broken links from the WordPress site and the page each one now goes to (permanent redirects). |
-| `lib/site.js` | Site address, no-index switch and media location (read from the environment). |
+| `lib/site.ts` | Site address, no-index switch and media location (read from the environment). |
 | `app/globals.css` | All styling, light and dark. |
 | `public/` | Logos, hero video and poster, fonts (Manrope, self-hosted), social preview image. |
-| `app/api/contact/route.js` | Receives the contact and request forms and e-mails them. |
+| `app/api/contact/route.ts` | Receives the contact and request forms and e-mails them. |
 
 Design Studio is a separate site (https://resolute-elevator-three.vercel.app/); the menu links to it.
 
@@ -71,8 +75,9 @@ Design Studio is a separate site (https://resolute-elevator-three.vercel.app/); 
 - The favicon, app icon and social preview image (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`,
   `public/og.png`) are simple placeholders (elevator doors). Replace the files with the final artwork, same names.
 - The hero video is 480p. Replace `public/video/resolute-install.mp4` (and its poster) with a sharper file when available.
-- The phone number on the site is set in `components/data.js` (`PHONE`, `PHONE_HREF`); check it is the right one.
+- The phone number on the site is set in `components/data.ts` (`PHONE`, `PHONE_HREF`); check it is the right one.
 - Some menu links come from the old WordPress site and still point at `…__trashed` addresses; they work, but
   the pages should be renamed in `content/` and listed in `lib/aliases.json` when convenient.
-- `public/image-picks.html` is a throwaway page for choosing hero photos: delete it before going live.
-- `_old-html/` holds earlier drafts and helper files. It is not part of the site and can be deleted.
+- Throwaway helper pages (photo picker, previews) live in `_old-html/dev-helpers/`, outside `public/`, so they are not deployed.
+- Internal links go through `components/SmartLink.tsx` (Next's `<Link>` for site pages, a plain link for outside addresses, `mailto:` and `#anchors`).
+- `_old-html/` holds earlier drafts, the pre-TypeScript `.js` files and helper files. It is not part of the site and can be deleted.

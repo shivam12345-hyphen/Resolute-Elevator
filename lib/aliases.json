@@ -13,5 +13,10 @@
   "/products/commercial-elevators/hydraulic-elevators": "/products/res-hydraulic-elevators",
   "/products/commercial-elevators/modernizations": "/products/elevator-modernization",
   "/products/modular-elevator-systems": "/products/resolute-elevator-system",
-  "/products/resolute-elevator-system-2": "/products/elevator-modernization"
+  "/products/resolute-elevator-system-2": "/products/elevator-modernization",
+  "/elementor-8871": "/elevator-modernization-guide",
+  "/hello-world": "/the-ground-floor-our-first-post",
+  "/projects/elementor-9097": "/projects/nimed-building-modernization",
+  "/projects/elementor-8257": "/projects/retrofit-elevator-made-easy",
+  "/resolute-elevator-system": "/what-is-the-resolute-elevator-system"
 }
