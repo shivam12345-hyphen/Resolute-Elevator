@@ -18,29 +18,13 @@ function Cta({ s, title, wrap = false }: { s: Section; title?: string; wrap?: bo
   );
 }
 
-// Page body.
-//  - Articles, and pages with no real sub-headings (careers, projects, forms): one centred
-//    reading column, wide items (galleries, cards, forms) centred in a wider frame.
-//  - Everything else: a stack of sections, heading on the left, content on the right.
-export default function Sections({ blocks, kind, title }: { blocks: ContentBlock[]; kind: Kind; title?: string }) {
-  if (kind === 'post') {
-    return (
-      <article className="pg rd">
-        <Blocks blocks={prep(blocks)} title={title} />
-      </article>
-    );
-  }
-  const secs = sectionize(blocks);
-  if (!secs.some((s) => s.title && !s.cta)) {
-    return (
-      <article className="pg rd">
-        {secs.map((s, i) => (s.cta ? <Cta s={s} title={title} wrap key={i} /> : <Blocks blocks={s.body} title={title} key={i} />))}
-      </article>
-    );
+function Body({ list, titled, title }: { list: Section[]; titled: boolean; title?: string }) {
+  if (!titled) {
+    return <>{list.map((s, i) => (s.cta ? <Cta s={s} title={title} wrap key={i} /> : <Blocks blocks={s.body} title={title} key={i} />))}</>;
   }
   return (
-    <article className="pg secs">
-      {secs.map((s, i) => {
+    <>
+      {list.map((s, i) => {
         if (s.cta) return <Cta s={s} title={title} key={i} />;
         const media = !s.title && s.body.length > 0 && s.body.every((b) => MEDIA.includes(b.t));
         const cls = s.title ? '' : media ? (i === 0 ? ' ps-open ps-banner' : ' ps-media') : ' ps-open';
@@ -58,6 +42,54 @@ export default function Sections({ blocks, kind, title }: { blocks: ContentBlock
           </section>
         );
       })}
+    </>
+  );
+}
+
+// Page body.
+//  - Articles: one reading column.
+//  - Pages with a sidebar (as on the original site): links card + call-to-action card on the left, the page on
+//    the right, and the "how it works" steps and closing call-to-action full width underneath.
+//  - Everything else: a stack of sections, everything on one left edge.
+export default function Sections({ blocks, kind, title, aside }: { blocks: ContentBlock[]; kind: Kind; title?: string; aside?: ContentBlock[] | null }) {
+  if (kind === 'post') {
+    return (
+      <article className="pg rd">
+        <Blocks blocks={prep(blocks)} title={title} />
+      </article>
+    );
+  }
+  const secs = sectionize(blocks);
+  const titled = secs.some((s) => s.title && !s.cta);
+  const mode = titled ? 'secs' : 'rd';
+
+  if (aside && aside.length > 2) {
+    const at = secs.findIndex((s, i) => i > 0 && (s.cta || s.body.some((b) => b.t === 'step')));
+    const head = at < 0 ? secs : secs.slice(0, at);
+    const tail = at < 0 ? [] : secs.slice(at);
+    return (
+      <div className="pg-page">
+        <div className="pg-wrap">
+          <aside className="pg-aside" aria-label="Related links">
+            <div className="pa-menu"><Blocks blocks={aside.slice(0, 2)} title={title} /></div>
+            <div className="pa-cta"><Blocks blocks={aside.slice(2)} title={title} /></div>
+          </aside>
+          <article className={`pg ${mode} pg-main`}>
+            <Body list={head} titled={titled} title={title} />
+          </article>
+        </div>
+        {tail.length > 0 && (
+          <div className={`pg ${mode} pg-tail`}>
+            <Body list={tail} titled={titled} title={title} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <article className={`pg ${mode}`}>
+      <Body list={secs} titled={titled} title={title} />
     </article>
   );
 }

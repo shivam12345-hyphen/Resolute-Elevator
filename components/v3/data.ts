@@ -1,4 +1,5 @@
 import { MEDIA_BASE } from '../../lib/site';
+import { services as liveServices, projects as liveProjects, blog as liveBlog, why as liveWhy } from '../data';
 export const UP = MEDIA_BASE;
 export const IMG = `${UP}/2024/10`;
 export const HERO = `${UP}/2026/02/Hitt-Fixed-3-scaled.jpg`;
@@ -13,24 +14,31 @@ export const nav = [
   ['Projects', '#projects'], ['Journal', '#journal'],
 ];
 
+// Clients named on the Projects pages. The logo files in public/clients came from Wikimedia Commons / Wikipedia:
+// replace each one with the client's official logo (same file name) once you have permission to use it.
+export const clients = [
+  { n: 'University of North Carolina at Chapel Hill', src: '/clients/unc.svg' },
+  { n: 'Wake County Public School System', src: '/clients/wcpss.svg' },
+  { n: 'Pinehurst Resort', src: '/clients/pinehurst.png' },
+  { n: 'Self-Help', src: '/clients/selfhelp.png' },
+  { n: 'North Carolina Department of Natural and Cultural Resources', src: '/clients/dncr.png' },
+];
+
 export const ticker = [
   'Resolute Elevator System', 'Resolute ALTUS', 'Resolute CATALYST',
   'Elevator Modernizations', 'Elevator Maintenance', 'Design Studio',
 ];
 
-export const services = [
-  { img: `${UP}/2026/02/Hitt-Fixed-11-scaled.jpg`, t: 'The Resolute Elevator System', tag: 'New installation', d: 'A welded steel hoistway with a complete elevator installed at the factory.' },
-  { img: `${UP}/2026/07/AIA-Presentation-3.jpg`, t: 'Schedule AIA Lunch & Learn', tag: 'For design teams', d: 'Invite us to present the system to your team in a Lunch and Learn.' },
-  { img: `${UP}/2026/07/Our-Projects-1.jpg`, t: 'Resolute ALTUS', tag: 'Traction · MRL', d: 'A modular MRL traction system for higher, smoother operation, better energy efficiency, and less jobsite complexity.' },
-  { img: `${UP}/2024/10/20191031_153711-commhero.jpg`, t: 'Elevator Modernizations', tag: 'Existing elevators', d: 'Options include conveyance-only, cosmetic, or combined updates.' },
-  { img: `${UP}/2026/07/Catalyst-1.jpg`, t: 'Resolute CATALYST', tag: 'Hydraulic · MRL', d: 'A modular MRL hydraulic system for low-rise projects that eliminates below-grade jack drilling.' },
-  { img: `${UP}/2024/10/Service-Team.jpg`, t: 'Elevator Maintenance', tag: 'Service calls', d: 'Routine inspections, repairs, and emergency service from a professional, friendly team.' },
-];
+// Wording, links and photos below are the live homepage's own (darkturquoise-lion-454149.hostingersite.com).
+export const services = liveServices.map((x) => ({
+  t: x.t, d: x.d, href: x.href,
+  img: x.t === 'The Resolute Elevator System' ? `${UP}/2025/12/Hitt-Fixed-2-scaled.jpg` : x.img,
+}));
 
 export const stats = [
-  ['Days', '', 'Not months to install', 'The factory-built Resolute Elevator System arrives complete and installs in days.'],
-  ['3', '', 'Modular system lines', 'The Resolute Elevator System, Resolute ALTUS (traction), and Resolute CATALYST (hydraulic).'],
-  ['1', 'factory', 'Built in Burlington, NC', 'Every system is engineered and built at our home base, then delivered ready to set.'],
+  ['Days not months', 'The factory-built Resolute Elevator System arrives complete and installs in days.'],
+  ['Modular system lines', 'The Resolute Elevator System, Resolute ALTUS (traction), and Resolute CATALYST (hydraulic).'],
+  ['Built in Burlington, NC', 'Every system is engineered and built at our home base, then delivered ready to set.'],
 ];
 
 export const steps = [
@@ -53,12 +61,7 @@ export const picker = [
   { k: 'CATALYST', img: `${UP}/2026/07/Catalyst-1.jpg`, t: 'Resolute CATALYST', d: 'A modular MRL hydraulic system for low-rise projects.', specs: [['Drive', 'Hydraulic, machine-room-less'], ['Best for', 'Low-rise projects'], ['Site work', 'No below-grade jack drilling'], ['Key benefit', 'Simple, dependable delivery']] },
 ];
 
-export const projects = [
-  { t: 'Beacon Point Hydraulic Elevator', tag: 'New install', meta: 'Hydraulic', d: 'Why a modular elevator was the right fit.', img: `${UP}/2026/05/Fixed-Beacon-Point-1.jpg` },
-  { t: 'Logan Development Modular Elevator', tag: 'Case study', meta: 'Modular', d: 'A strong vertical transportation solution.', img: `${UP}/2026/04/Monument-Fix-1.jpg` },
-  { t: 'Self Help Building Modernization', tag: 'Modernization', meta: 'Three elevators', d: 'Three elevators completely updated.', img: `${UP}/2026/04/Elevator-World-Self-Help-Building.jpg` },
-  { t: 'NIMED Building Modernization', tag: 'Modernization', meta: 'Durham, NC · Traction', d: 'A traction elevator modernization that supports the historic business community.', img: null },
-];
+export const projects = liveProjects;
 
 export const serviceSteps = [
   ['Stay calm and use the car’s alarm or emergency phone.', 'Passengers are safest inside the car.'],
@@ -82,17 +85,17 @@ export const faqs = [
   ['Can you present to our design team?', 'Yes. Schedule an AIA Lunch & Learn and we will walk your team through the system.'],
 ];
 
-export const posts = [
-  ['Introducing the Resolute Design Studio', 'Design Studio', `${UP}/2024/11/Architects-Fixed-1.jpg`, '/resolute-design-studio/'],
-  ['Introducing the New Resolute Elevator Website', 'Company', `${UP}/2026/12/Blog-1-and-2-Elevator-Design-Studio-Workspace.png`, '/introducing-the-new-resolute-elevator-website/'],
-  ['Choosing the Right Elevator: What Architects Need to Know Before Specifying', 'Architects', `${UP}/2024/11/Architect-Fixed-8.jpg`, '/choosing-the-right-elevator-what-architects-need-to-know-before-specifying/'],
-  ['Traditional Elevator Schedule vs. Modular Elevator Schedule', 'Modular', `${UP}/2026/02/Hitt-Fixed-3-scaled.jpg`, '/traditional-elevator-schedule-vs-modular-elevator-schedule-why-project-teams-are-rethinking-elevator-delivery/'],
-];
+export const posts = liveBlog.posts.map((x) => ({
+  t: x.t.startsWith('Traditional Elevator Schedule')
+    ? 'Traditional Elevator Schedule vs. Modular Elevator Schedule: Why Project Teams Are Rethinking Elevator Delivery'
+    : x.t,
+  href: x.href, img: x.img,
+}));
+export const blogLead = liveBlog.text;
 
 export const badges = ['AIA South Carolina', 'NAEC Elevator Contractors', 'UL Certified', 'AIA Continuing Education'];
-export const certs = [
-  { src: `${UP}/2026/04/AIA-South-Carolina.png`, alt: 'AIA South Carolina' },
-  { src: `${UP}/2026/04/Block_logo_blueblack.png`, alt: 'NAEC Elevator Contractors' },
-  { src: `${UP}/2026/04/UL-Certified-mark.avif`, alt: 'UL Certified' },
-  { src: `${UP}/2026/04/AIA_CEU-300x282-1.png`, alt: 'AIA Continuing Education' },
-];
+export const why = liveWhy;
+export const certs = liveWhy.logos.map((l) => ({
+  src: l.alt === 'NAEC Elevator Contractors' ? `${UP}/2026/04/Block_logo_blueblack-1024x384.png` : l.src,
+  alt: l.alt,
+}));

@@ -20,28 +20,28 @@ export const PHONE_HREF = 'tel:+19199030189';
 export const EMAIL = 'info@resoluteelevator.com';
 export const ADDRESS = '2309 Airpark Dr, Burlington, NC 27215';
 export const CONTACT_URL = u('/contact-us');
-export const CONSULT_URL = u('/schedule-a-factory-tour/');
+export const CONSULT_URL = u('/schedule-a-factory-tour');
 export const PROJECTS_URL = u('/projects');
 
 export const nav: NavItem[] = [
-  { t: 'Elevator Systems', href: u('/products/'), groups: [{ items: [
+  { t: 'Elevator Systems', href: u('/products'), groups: [{ items: [
     ['Resolute Elevator System', u('/products/resolute-elevator-system/')],
     ['Resolute ALTUS – Traction', u('/products/res-traction-elevators/')],
     ['Resolute CATALYST – Hydraulic', u('/products/res-hydraulic-elevators/')],
   ] }] },
   { t: 'Design Studio', href: DESIGN_STUDIO },
-  { t: 'Projects', href: u('/projects/') },
+  { t: 'Projects', href: u('/projects') },
   { t: 'Modernization', href: u('/products/elevator-modernization/') },
   { t: 'Maintenance', href: u('/products/elevator-service/'), groups: [{ items: [
-    ['Service Calls', u('/about-us__trashed/service/')],
+    ['Service Calls', u('/about-us/service')],
   ] }] },
   { t: 'Resources', groups: [{ items: [
     ['Resolute Design Studio', DESIGN_STUDIO],
     ['Drawings', u('/drawings-2/all-drawings/')],
-    ['Resolute Elevator Blog', u('/blog/')],
-    ['Licenses & Certificates', u('/licenses-certificates/')],
-    ['Industry Links', u('/industry-links/')],
-    ['Faqs', u('/faqs/')],
+    ['Resolute Elevator Blog', u('/blog')],
+    ['Licenses & Certificates', u('/licenses-certificates')],
+    ['Industry Links', u('/industry-links')],
+    ['Faqs', u('/faqs')],
   ] }] },
   { t: 'About', groups: [
     { h: 'Who We Serve', items: [
@@ -51,17 +51,17 @@ export const nav: NavItem[] = [
       ['Elevator Consultant', u('/professionals/elevator-consultant/')],
     ] },
     { h: 'Company', items: [
-      ['Our Culture', u('/about-resolute-elevator/')],
-      ['Leading Innovation', u('/leading-innovation/')],
-      ['Quality', u('/about-us__trashed/quality/')],
-      ['Project Management', u('/about-us__trashed/project-management/')],
-      ['Cost Savings', u('/about-us__trashed/cost-savings/')],
-      ['Safety', u('/about-us__trashed/safety/')],
+      ['Our Culture', u('/about-resolute-elevator')],
+      ['Leading Innovation', u('/leading-innovation')],
+      ['Quality', u('/about-us/quality')],
+      ['Project Management', u('/about-us/project-management')],
+      ['Cost Savings', u('/about-us/cost-savings')],
+      ['Safety', u('/about-us/safety')],
     ] },
     { items: [
-      ['Mission and Purpose', u('/mission-and-purpose/')],
-      ['Our Values & Team', u('/our-values/')],
-      ['Contact Us', u('/contact-us/')],
+      ['Mission and Purpose', u('/mission-and-purpose')],
+      ['Our Values & Team', u('/our-values')],
+      ['Contact Us', u('/contact-us')],
     ] },
   ] },
 ];
@@ -91,7 +91,7 @@ export const services = [
     d: 'There are several kinds of elevator modernizations. Just the conveyance system, cosmetic update, or doing both at one time. We can help you choose what is best for you.' },
   { t: 'Resolute CATALYST', href: u('/products/res-hydraulic-elevators/'), img: `${UP}/2026/07/Catalyst-1-scaled.jpg`,
     d: 'Catalyst is our modular MRL hydraulic elevator system, engineered to simplify low-rise elevator projects, eliminate below-grade jack drilling, improve performance, and move projects forward faster.' },
-  { t: 'Elevator Maintenance', href: u('/why-service/'), img: `${UP}/2024/10/Service-Team.jpg`,
+  { t: 'Elevator Maintenance', href: u('/why-service'), img: `${UP}/2024/10/Service-Team.jpg`,
     d: 'We provide elevator repair and maintenance services. We do that through routine inspections, fixing unplanned issues, and providing emergency service. We are professional, friendly, and knowledgeable.' },
 ];
 
@@ -125,18 +125,18 @@ export const cta = {
 export const blog = {
   text: 'The Resolute Elevator System – Modernization – Maintenance: Experience Quality, Experience Innovation, Experience Simplicity',
   posts: [
-    { t: 'Introducing the Resolute Design Studio', href: u('/resolute-design-studio/'), img: `${UP}/2026/11/male-and-female-architect.jpg` },
-    { t: 'Introducing the New Resolute Elevator Website', href: u('/introducing-the-new-resolute-elevator-website/'), img: `${UP}/2026/12/Blog-1-and-2-Elevator-Design-Studio-Workspace.png` },
-    { t: 'Choosing the Right Elevator: What Architects Need to Know Before Specifying', href: u('/choosing-the-right-elevator-what-architects-need-to-know-before-specifying/'), img: `${UP}/2026/10/Architects-Reviewing-Plans-at-Elevator-Site.png` },
-    { t: 'Traditional Elevator Schedule vs. Modular Elevator Schedule', href: u('/traditional-elevator-schedule-vs-modular-elevator-schedule-why-project-teams-are-rethinking-elevator-delivery/'), img: `${UP}/2026/02/Hitt-Fixed-3-scaled.jpg` },
+    { t: 'Introducing the Resolute Design Studio', href: u('/resolute-design-studio'), img: `${UP}/2026/11/male-and-female-architect.jpg` },
+    { t: 'Introducing the New Resolute Elevator Website', href: u('/introducing-the-new-resolute-elevator-website'), img: `${UP}/2026/12/Blog-1-and-2-Elevator-Design-Studio-Workspace.png` },
+    { t: 'Choosing the Right Elevator: What Architects Need to Know Before Specifying', href: u('/choosing-the-right-elevator-what-architects-need-to-know-before-specifying'), img: `${UP}/2026/10/Architects-Reviewing-Plans-at-Elevator-Site.png` },
+    { t: 'Traditional Elevator Schedule vs. Modular Elevator Schedule', href: u('/traditional-elevator-schedule-vs-modular-elevator-schedule-why-project-teams-are-rethinking-elevator-delivery'), img: `${UP}/2026/02/Hitt-Fixed-3-scaled.jpg` },
   ],
 };
 
 export const footer = {
   bg: `${UP}/2026/07/Modernization-1-scaled.jpg`,
   text: 'Our team stands behind every installation with ongoing support, maintenance, and service.',
-  services: [['Elevator Modernization', u('/products/elevator-modernization/')], ['The Pros', u('/professionals/')]] as Link[],
-  company: [['Products', u('/products/')], ['Resolute Elevator Blog', u('/blog/')], ['Faqs', u('/faqs/')]] as Link[],
+  services: [['Elevator Modernization', u('/products/elevator-modernization/')], ['The Pros', u('/professionals')]] as Link[],
+  company: [['Products', u('/products')], ['Resolute Elevator Blog', u('/blog')], ['Faqs', u('/faqs')]] as Link[],
   jobs: 'Employment Opportunities',
   copy: 'Copyright @2026 Resolute Elevator. All Rights Reserved.',
   social: [

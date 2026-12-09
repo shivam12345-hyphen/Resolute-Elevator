@@ -1,9 +1,4 @@
 {
-  "/about-us/quality": "/about-us__trashed/quality",
-  "/about-us/safety": "/about-us__trashed/safety",
-  "/about-us/service": "/about-us__trashed/service",
-  "/about-us/project-management": "/about-us__trashed/project-management",
-  "/about-us/cost-savings": "/about-us__trashed/cost-savings",
   "/architects-portal": "/professionals/architects",
   "/developer-owner": "/professionals/developer-owner",
   "/contact": "/contact-us",
@@ -18,5 +13,10 @@
   "/hello-world": "/the-ground-floor-our-first-post",
   "/projects/elementor-9097": "/projects/nimed-building-modernization",
   "/projects/elementor-8257": "/projects/retrofit-elevator-made-easy",
-  "/resolute-elevator-system": "/what-is-the-resolute-elevator-system"
+  "/resolute-elevator-system": "/what-is-the-resolute-elevator-system",
+  "/about-us__trashed/quality": "/about-us/quality",
+  "/about-us__trashed/safety": "/about-us/safety",
+  "/about-us__trashed/service": "/about-us/service",
+  "/about-us__trashed/project-management": "/about-us/project-management",
+  "/about-us__trashed/cost-savings": "/about-us/cost-savings"
 }

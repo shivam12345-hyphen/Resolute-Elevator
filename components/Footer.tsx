@@ -5,7 +5,7 @@ import SmartLink from './SmartLink';
 
 export default function Footer() {
   return (
-    <footer className="foot" id="contact" data-bg="dark">
+    <footer className="foot" id="site-footer" data-bg="dark">
       <div className="f-bg"><Image src={footer.bg} alt="" fill sizes="100vw" quality={70} /></div>
       <div className="wrap">
         <div className="fg">
@@ -14,15 +14,15 @@ export default function Footer() {
             <p>{footer.text}</p>
           </div>
           <div>
-            <h5>Our Services</h5>
+            <h2>Our Services</h2>
             {footer.services.map(([l, h]) => <SmartLink className="fl" key={l} href={h}>{l}</SmartLink>)}
           </div>
           <div>
-            <h5>Company</h5>
+            <h2>Company</h2>
             {footer.company.map(([l, h]) => <SmartLink className="fl" key={l} href={h}>{l}</SmartLink>)}
           </div>
           <div>
-            <h5>Contact Us</h5>
+            <h2>Contact Us</h2>
             <SmartLink className="fl" href={PHONE_HREF}>{PHONE}</SmartLink>
             <SmartLink className="fl" href={`mailto:${EMAIL}`}>{EMAIL}</SmartLink>
             <span className="fl">{ADDRESS}</span>

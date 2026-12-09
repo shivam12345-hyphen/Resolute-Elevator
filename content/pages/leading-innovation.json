@@ -1,1 +1,219 @@
-{"path":"/leading-innovation","kind":"page","title":"Leading Innovation","date":"2024-11-08T16:34:16","img":"","excerpt":"Leading Innovation Home Our Products Resolute Elevator System Elevator Modernization Elevator Service […]","blocks":[{"t":"h","l":1,"h":"Leading Innovation"},{"t":"h","l":2,"h":"Our Products"},{"t":"ul","items":["<a href=\"/products/resolute-elevator-system/\">    Resolute Elevator System </a>","<a href=\"/products/res-traction-elevators/\">    Resolute Altus </a>","<a href=\"/products/res-hydraulic-elevators/\">    Resolute Catalyst </a>","<a href=\"/products/resolute-elevator-system-2/\">    Elevator Modernization </a>","<a href=\"/products/elevator-service/\">    Elevator Service </a>"]},{"t":"h","l":3,"h":"Start Designing Your Elevator or Schedule a Consult"},{"t":"p","h":"Ready to design your next elevator with drawings and specs? Click RESOLUTE DESIGN STUDIO. You can also schedule a lunch and learn, consult, or factory tour."},{"t":"btn","text":"RESOLUTE DESIGN STUDIO","href":"https://resolute-elevator-three.vercel.app/"},{"t":"card","img":"","alt":"","title":"Schedule Tour","text":"","href":"/schedule-a-factory-tour/"},{"t":"card","img":"","alt":"","title":"Lunch &amp; Learn","text":"","href":"/schedule-a-factory-tour/"},{"t":"card","img":"","alt":"","title":"+1.919.903.0189","text":"","href":"tel:+1.919.903.0189"},{"t":"gallery","imgs":[{"src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/MIll-Fixed-5.jpg","alt":"Elevator doors and corridor with a hall button panel"},{"src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Contractor-Fixed-1.jpg","alt":"Two people reviewing plans together, one in an orange safety jacket"},{"src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/10/DJI_0309-scaled.jpg","alt":"The Resolute Elevator System is the highest quality and fastest installation."},{"src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/12/Innovation-Fixed-3.jpg","alt":"Looking up an atrium with an elevator hoistway and staircases"}]},{"t":"p","h":"The Resolute Elevator System is the most innovative elevator system today. It is engineered by elevator experts to be the fastest installing, highest-quality low and mid-rise elevator on the market today."},{"t":"p","h":"The concept is innovative. The elevator industry is stuck and has been for decades. Then people started questioning the methods that led to such a difficult and cumbersome process to get an elevator installed. Using the best ideas and components, the Resolute Elevator System was born."},{"t":"p","h":"The design team went to work and developed specific improved and more efficient processes to build a turnkey elevator system that would revolutionize the industry. Those ideas were brought to the production facility where they were tested and employed."},{"t":"h","l":3,"h":"We are professionals ready to work with you"},{"t":"img","src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Innovation-Fixed-1.jpg","alt":"We are professionals ready to work with you","w":864,"h":576,"href":""},{"t":"img","src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Innovation-Fixed-2.jpg","alt":"Installer in an orange shirt and work gloves adjusting elevator doors","w":864,"h":576,"href":""},{"t":"h","l":3,"h":"Innovation and high-quality"},{"t":"p","h":"Do not think innovation means untested. Each and every part and component meets or exceeds industry standards. They are just combined into an elevator ready to be shipped, placed and started up. This makes the Resolute Elevator System innovative, high-quality, and safe."},{"t":"p","h":"Innovation in all the work we do. But modular elevators are just a part of what we do. We bring the same energy to all projects we are a part of. Modernization of existing elevators is helped by our forward thinking and willingness to improve what we do."},{"t":"p","h":"Our company has the vision of forever changing the elevator industry by providing the highest quality and most innovative services and solutions for vertical transportation. We take that seriously and are looking for others that want to join us in innovating and improving."},{"t":"p","h":"If you are the least bit curious, please click the button below so we can talk about what we can do for you on your next project."},{"t":"h","l":3,"h":"Our Process"},{"t":"h","l":2,"h":"We make working with us easy"},{"t":"p","h":"When it comes to a modernization there are lots of questions. We will help you get the answers you deserve in our simple three-step process."},{"t":"h","l":2,"h":"01."},{"t":"card","img":"","alt":"","title":"Request a Consult","text":"First, request a consultation. From there we get the details, plan a site visit and discuss your project in full.","href":""},{"t":"h","l":2,"h":"02."},{"t":"card","img":"","alt":"","title":"Cost Calculation","text":"Once we have everything we need and have answered all of your questions we supply you with a estimated cost.","href":""},{"t":"h","l":2,"h":"03."},{"t":"card","img":"","alt":"","title":"Signing the Contract","text":"Lastly, sign the contract and put your mind at ease. You may have a few questions, but overall it is handled.","href":""},{"t":"h","l":2,"h":"Let's Lead!"},{"t":"p","h":"Our team is industry leaders and strive for quality innovation."},{"t":"btn","text":"Schedule Consult","href":"/contact-us"}]}
+{
+ "path": "/leading-innovation",
+ "kind": "page",
+ "title": "Leading Innovation",
+ "date": "2024-11-08T16:34:16",
+ "img": "",
+ "excerpt": "Leading Innovation Home Our Products Resolute Elevator System Elevator Modernization Elevator Service […]",
+ "blocks": [
+  {
+   "t": "h",
+   "l": 1,
+   "h": "Leading Innovation"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "Our Products"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<a href=\"/products/resolute-elevator-system/\">    Resolute Elevator System </a>",
+    "<a href=\"/products/res-traction-elevators/\">    Resolute Altus </a>",
+    "<a href=\"/products/res-hydraulic-elevators/\">    Resolute Catalyst </a>",
+    "<a href=\"/products/resolute-elevator-system-2/\">    Elevator Modernization </a>",
+    "<a href=\"/products/elevator-service/\">    Elevator Service </a>"
+   ]
+  },
+  {
+   "t": "h",
+   "l": 3,
+   "h": "Start Designing Your Elevator or Schedule a Consult"
+  },
+  {
+   "t": "p",
+   "h": "Ready to design your next elevator with drawings and specs? Click RESOLUTE DESIGN STUDIO. You can also schedule a lunch and learn, consult, or factory tour."
+  },
+  {
+   "t": "btn",
+   "text": "RESOLUTE DESIGN STUDIO",
+   "href": "https://resolute-elevator-three.vercel.app/"
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Schedule Tour",
+   "text": "",
+   "href": "/schedule-a-factory-tour/"
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Lunch &amp; Learn",
+   "text": "",
+   "href": "/schedule-a-factory-tour/"
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "+1.919.903.0189",
+   "text": "",
+   "href": "tel:+19199030189"
+  },
+  {
+   "t": "gallery",
+   "imgs": [
+    {
+     "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/MIll-Fixed-5.jpg",
+     "alt": "Elevator doors and corridor with a hall button panel"
+    },
+    {
+     "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Contractor-Fixed-1.jpg",
+     "alt": "Two people reviewing plans together, one in an orange safety jacket"
+    },
+    {
+     "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/10/DJI_0309-scaled.jpg",
+     "alt": "The Resolute Elevator System is the highest quality and fastest installation."
+    },
+    {
+     "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/12/Innovation-Fixed-3.jpg",
+     "alt": "Looking up an atrium with an elevator hoistway and staircases"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "The Resolute Elevator System is the most innovative elevator system today. It is engineered by elevator experts to be the fastest installing, highest-quality low and mid-rise elevator on the market today."
+  },
+  {
+   "t": "p",
+   "h": "The concept is innovative. The elevator industry is stuck and has been for decades. Then people started questioning the methods that led to such a difficult and cumbersome process to get an elevator installed. Using the best ideas and components, the Resolute Elevator System was born."
+  },
+  {
+   "t": "p",
+   "h": "The design team went to work and developed specific improved and more efficient processes to build a turnkey elevator system that would revolutionize the industry. Those ideas were brought to the production facility where they were tested and employed."
+  },
+  {
+   "t": "h",
+   "l": 3,
+   "h": "We are professionals ready to work with you"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "100% Satisfaction Guarantee",
+    "Expert Engineering",
+    "Quality Components",
+    "Licensed Professionals"
+   ]
+  },
+  {
+   "t": "img",
+   "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Innovation-Fixed-1.jpg",
+   "alt": "We are professionals ready to work with you",
+   "w": 864,
+   "h": 576,
+   "href": ""
+  },
+  {
+   "t": "img",
+   "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Innovation-Fixed-2.jpg",
+   "alt": "Installer in an orange shirt and work gloves adjusting elevator doors",
+   "w": 864,
+   "h": 576,
+   "href": ""
+  },
+  {
+   "t": "h",
+   "l": 3,
+   "h": "Innovation and high-quality"
+  },
+  {
+   "t": "p",
+   "h": "Do not think innovation means untested. Each and every part and component meets or exceeds industry standards. They are just combined into an elevator ready to be shipped, placed and started up. This makes the Resolute Elevator System innovative, high-quality, and safe."
+  },
+  {
+   "t": "p",
+   "h": "Innovation in all the work we do. But modular elevators are just a part of what we do. We bring the same energy to all projects we are a part of. Modernization of existing elevators is helped by our forward thinking and willingness to improve what we do."
+  },
+  {
+   "t": "p",
+   "h": "Our company has the vision of forever changing the elevator industry by providing the highest quality and most innovative services and solutions for vertical transportation. We take that seriously and are looking for others that want to join us in innovating and improving."
+  },
+  {
+   "t": "p",
+   "h": "If you are the least bit curious, please click the button below so we can talk about what we can do for you on your next project."
+  },
+  {
+   "t": "h",
+   "l": 3,
+   "h": "Our Process"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "We make working with us easy"
+  },
+  {
+   "t": "p",
+   "h": "When it comes to a modernization there are lots of questions. We will help you get the answers you deserve in our simple three-step process."
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "01."
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Request a Consult",
+   "text": "First, request a consultation. From there we get the details, plan a site visit and discuss your project in full.",
+   "href": ""
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "02."
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Cost Calculation",
+   "text": "Once we have everything we need and have answered all of your questions we supply you with a estimated cost.",
+   "href": ""
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "03."
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Signing the Contract",
+   "text": "Lastly, sign the contract and put your mind at ease. You may have a few questions, but overall it is handled.",
+   "href": ""
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "Let's Lead!"
+  },
+  {
+   "t": "p",
+   "h": "Our team is industry leaders and strive for quality innovation."
+  },
+  {
+   "t": "btn",
+   "text": "Schedule Consult",
+   "href": "/contact-us"
+  }
+ ]
+}

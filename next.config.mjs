@@ -36,6 +36,7 @@ const nextConfig = {
       { source: '/fonts/:path*', headers: longCache('public, max-age=31536000, immutable') },
       { source: '/media/:path*', headers: longCache('public, max-age=31536000, immutable') },
       { source: '/video/:path*', headers: longCache('public, max-age=604800') },
+      { source: '/clients/:path*', headers: longCache('public, max-age=604800') },
       { source: '/:file(logo|logo-light|og)\\.png', headers: longCache('public, max-age=604800') },
     ];
   },

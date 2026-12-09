@@ -66,7 +66,7 @@ for (const [p, type] of [['/og.png', 'image/png'], ['/icon.png', 'image/png'], [
   const r = await get(p);
   check(`${p} (${type})`, r.status === 200 && (r.headers.get('content-type') || '').includes(type), `${r.status} ${r.headers.get('content-type')}`);
 }
-for (const f of ['manrope-latin.woff2', 'manrope-latin-ext.woff2']) {
+for (const f of ['dm-sans-latin.woff2', 'dm-sans-latin-ext.woff2', 'red-hat-display-latin.woff2', 'red-hat-display-latin-ext.woff2']) {
   const r = await get(`/fonts/${f}`);
   check(`font ${f} cached for a year`, r.status === 200 && /max-age=31536000/.test(r.headers.get('cache-control') || ''), `${r.status}`);
 }

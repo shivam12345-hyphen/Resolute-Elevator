@@ -72,6 +72,12 @@ export function sectionize(input: ContentBlock[]): Section[] {
         continue;
       }
       if (!cur.title && !cur.body.length) { cur.title = b; continue; }
+      // a heading right after a row of pictures / cards opens its own section
+      if (!cur.title && cur.body.every((x) => MEDIA.has(x.t) || x.t === 'card')) {
+        flush();
+        cur = { title: b, eyebrow: null, body: [] };
+        continue;
+      }
     }
     if (pend) { cur.body.push(pend); pend = null; }
     cur.body.push(b);
@@ -83,6 +89,19 @@ export function sectionize(input: ContentBlock[]): Section[] {
   const out: Section[] = [];
   for (const s of secs) {
     if (s.title) {
+      const isShow = (b: Block) => MEDIA.has(b.t) || b.t === 'card';
+      const j = s.body.findIndex(isShow);
+      if (j > 0 && isCta(s.body.slice(0, j))) {
+        let e = j;
+        while (e < s.body.length && isShow(s.body[e])) e++;
+        out.push({ ...s, body: s.body.slice(0, j), cta: true });
+        out.push({ title: null, eyebrow: null, body: s.body.slice(j, e) });
+        const rest = s.body.slice(e);
+        const h0 = rest[0];
+        if (h0 && h0.t === 'h' && lvl(h0) >= 3) out.push({ title: h0, eyebrow: null, body: rest.slice(1) });
+        else if (rest.length) out.push({ title: null, eyebrow: null, body: rest });
+        continue;
+      }
       const k = s.body.findIndex((b) => MEDIA.has(b.t));
       if (k > 0 && s.body.slice(k).every((b) => MEDIA.has(b.t)) && isCta(s.body.slice(0, k))) {
         out.push({ ...s, body: s.body.slice(0, k), cta: true });

@@ -16,6 +16,9 @@ export const H = ({ html, as: Tag = 'span', ...rest }: Omit<HTMLAttributes<HTMLE
 );
 
 // Merge neighbouring cards / buttons / images / steps so they lay out as one row or grid.
+/** an ALL-CAPS label ("RESOLUTE DESIGN STUDIO") is set in title case so every button reads the same */
+const label = (t: string) => (t.length > 3 && /[A-Z]/.test(t) && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase()) : t);
+
 const GROUP_KEY: Record<string, Group['t'] | undefined> = { card: 'cards', btn: 'btns', img: 'imgs', step: 'steps' };
 function group(blocks: Block[]): Item[] {
   const out: Item[] = [];
@@ -49,10 +52,10 @@ function Card({ c }: { c: CardBlock }) {
   const link = c.href && !/<a\b/i.test(c.text || '') ? fixHref(c.href) : null;
   const body = (
     <>
-      {c.img && <div className="cd-img"><Pic src={c.img} alt={c.alt} fill sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 400px" /></div>}
+      {c.img && <div className="cd-img"><Pic src={c.img} alt={c.alt && plain(c.alt) === plain(title || '') ? '' : c.alt} fill sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 400px" /></div>}
       {(title || plain(text)) && (
         <div className={`cd-b${plain(text) ? '' : ' row'}`}>
-          {title && <H as="h3" html={title} />}
+          {title && <H as={c.hl === 2 ? 'h2' : 'h3'} html={title} />}
           {plain(text) && <H as="p" html={text} />}
           {link && (plain(text) ? <span className="link-arrow">View More <Arrow /></span> : <span className="link-arrow" aria-hidden="true"><Arrow /></span>)}
         </div>
@@ -86,6 +89,18 @@ function List({ items, ordered = false }: { items: string[]; ordered?: boolean }
       </ul>
     );
   }
+  if (!ordered && list.length >= 3 && list.length <= 5 && list.every((i) => !/<[a-z]/i.test(i) && plain(i).length <= 34)) {
+    return (
+      <ul className="pg-checks">
+        {list.map((it, i) => (
+          <li key={i}>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="m5.8 10.2 2.9 2.9 5.5-5.9" /></svg>
+            {plain(it)}
+          </li>
+        ))}
+      </ul>
+    );
+  }
   const Tag = ordered ? 'ol' : 'ul';
   return <Tag className={ordered ? 'pg-ol' : 'pg-ul'}>{list.map((it, i) => <H as="li" key={i} html={it} />)}</Tag>;
 }
@@ -93,7 +108,7 @@ function List({ items, ordered = false }: { items: string[]; ordered?: boolean }
 function Block({ b }: { b: Item }) {
   switch (b.t) {
     case 'h': {
-      const l = Math.min(6, Math.max(2, b.l || 2));
+      const l = Math.min(6, Math.max(2, b.sl ?? (b.l || 2)));
       const Tag = `h${l}` as ElementType;
       return <H as={Tag} className={`pg-h pg-h${b.l || 2}`} html={b.h} />;
     }
@@ -144,14 +159,14 @@ function Block({ b }: { b: Item }) {
     }
     case 'btns':
       return (
-        <div className="btn-row">
+        <div className={`btn-row${b.items.length > 1 ? ' eq' : ''}`}>
           {b.items.map((x, i) => {
             const f = fixHref(x.href);
             const studio = x.href && x.href.startsWith(DESIGN_STUDIO.slice(0, 28));
             const cls = studio ? 'btn red up' : i === 0 ? 'btn dark' : 'btn ghost';
             return (
               <SmartLink className={cls} key={i} href={f.href} {...(f.ext || studio ? { target: '_blank', rel: 'noopener' } : {})}>
-                {plain(x.text)} {studio ? <Up /> : <Arrow />}
+                {label(plain(x.text))} {studio ? <Up /> : <Arrow />}
               </SmartLink>
             );
           })}

@@ -1,21 +1,19 @@
 'use client';
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
-// Scroll progress bar, parallax images and a marquee that speeds up with the scroll.
-// Where the browser has scroll-driven animations, the bar and the [data-par] images are
-// animated by CSS instead (see MOTION ROUND 1 in globals.css), so they are skipped here.
+// Inner pages: parallax images and the page hero's slow drift. Smooth scrolling, back-to-top
+// and the shared scroll motion come from SiteFX. Where the browser has scroll-driven animations,
+// the [data-par] images are animated by CSS instead (see MOTION ROUND 1 in globals.css).
 export default function ScrollFX() {
+  const path = usePathname();
   useEffect(() => {
-    const root = document.documentElement;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sda = typeof CSS !== 'undefined' && CSS.supports
       && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: 0% 100%');
-    // CSS drives the bar unless motion is reduced (its scroll animation is switched off there)
-    const bar = sda && !reduce ? null : document.querySelector<HTMLElement>('.progress i');
     const pars = sda ? [] : [...document.querySelectorAll<HTMLElement>('[data-par]')];
     const hb = document.querySelector<HTMLElement>('[data-hero-bg]');
     const hi = document.querySelector<HTMLElement>('[data-hero]');
-    const mq = document.querySelector<HTMLElement>('.marq-t');
 
     let last = scrollY, lt = performance.now(), ss = 0, raf = 0;
     const frame = (t: number) => {
@@ -26,14 +24,7 @@ export default function ScrollFX() {
       last = y;
       ss += (dy * (16.7 / dt) - ss) * 0.22;
 
-      const h = root.scrollHeight - innerHeight;
-      if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
-
       if (!reduce) {
-        if (mq) {
-          const a = mq.getAnimations?.()[0];
-          if (a) a.playbackRate = Math.max(-6, Math.min(8, 1 + ss * 0.12));
-        }
         if (hb) hb.style.transform = `translate3d(0,${(y * 0.22).toFixed(1)}px,0) scale(${(1 + Math.min(y, 1200) / 3600).toFixed(4)})`;
         if (hi) {
           hi.style.transform = `translate3d(0,${(y * 0.1).toFixed(1)}px,0)`;
@@ -60,11 +51,7 @@ export default function ScrollFX() {
       removeEventListener('resize', kick);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [path]);
 
-  return (
-    <>
-      <div className="progress" aria-hidden="true"><i /></div>
-    </>
-  );
+  return null;
 }

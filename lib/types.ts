@@ -20,7 +20,7 @@ export interface IndexItem {
 }
 
 export interface ImgBlock { t: 'img'; src: string; alt: string; w: number; h: number; href: string }
-export interface CardBlock { t: 'card'; img: string; alt: string; title: string; text: string; href: string }
+export interface CardBlock { t: 'card'; img: string; alt: string; title: string; text: string; href: string; hl?: number }
 export interface GalleryImg { src: string; alt: string; cap?: string }
 export interface FormField {
   label: string;
@@ -32,7 +32,7 @@ export interface FormField {
 export interface TableCell { th?: boolean; h: string }
 
 export type ContentBlock =
-  | { t: 'h'; l: number; h: string }
+  | { t: 'h'; l: number; h: string; sl?: number }
   | { t: 'p'; h: string; ctr?: boolean }
   | { t: 'q'; h: string }
   | { t: 'hr' }

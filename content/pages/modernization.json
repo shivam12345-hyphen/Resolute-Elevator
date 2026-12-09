@@ -1,1 +1,205 @@
-{"path":"/modernization","kind":"page","title":"Modernization Facts","date":"2024-11-08T16:43:06","img":"","excerpt":"Modernization Home We Believe Vision – To forever change the elevator industry […]","blocks":[{"t":"h","l":1,"h":"Modernization"},{"t":"h","l":2,"h":"We Believe"},{"t":"ul","items":["Vision – To forever change the elevator industry by providing the highest quality and most innovative services and solutions for vertical transportation.","Mission - To lead in innovation by thinking beyond the box daily and using a systematic approach to guarantee high quality and responsiveness through which we will significantly reduce delivery and installation times, and improve service.","Our Values – World Class Innovation, Quality, Simplicity and Fair, Friendly Service."]},{"t":"h","l":3,"h":"Schedule a Consult or Start Designing"},{"t":"p","h":"Are you ready to start designing your elevator? You can download project specific drawings and specs by clicking RESOLUTE DESIGN STUDIO. You can also schedule a consult, lunch and learn, or factory tour."},{"t":"btn","text":"RESOLUTE DESIGN STUDIO","href":"https://resolute-elevator-three.vercel.app/"},{"t":"card","img":"","alt":"","title":"Schedule Tour","text":"","href":"/schedule-a-factory-tour/"},{"t":"card","img":"","alt":"","title":"Lunch &amp; Learn","text":"","href":"/schedule-a-factory-tour/"},{"t":"card","img":"","alt":"","title":"+1.919.903.0189","text":"","href":"tel:+1.919.903.0189"},{"t":"gallery","imgs":[{"src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/10/Elevator-Fixed-1.jpg","alt":"Stainless steel elevator doors with a floor 1 star marker"},{"src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Mod-Fixed-5.jpg","alt":"Stainless steel elevator doors with a copper-toned center panel"},{"src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Modernization-Fix-3.jpg","alt":"Digital hall indicator showing floor 10 beside wood paneling"},{"src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Modernization-Fixed-1.jpg","alt":"Elevator Buttons allow you to go up and down, but the number of elevators you design in the building is forever."}]},{"t":"p","h":"Modernizations of existing elevator can be an arduous proposition for the building owner, so we have chosen a better way. To ease the process Resolute Elevator always provides open and clear communication. We meet with you to discuss your needs and have a full inspection of the elevator unit in question before any other step. Together we determine the scope and best solution."},{"t":"p","h":"We have over a decade of experience in elevator modernizations and as a result we know understanding your project’s specifics is crucial to its success. We will want to know why you need a modernization? We will ask if it is about cosmetic issues, code compliance, complete systems failure or all three."},{"t":"h","l":3,"h":"We are professionals ready to work with you"},{"t":"img","src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Modernization-Fixed-4.jpg","alt":"We are professionals ready to work with you","w":864,"h":576,"href":""},{"t":"img","src":"https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Modernization-Fixed-2.jpg","alt":"Brushed stainless steel elevator cab ceiling with recessed lights","w":864,"h":576,"href":""},{"t":"h","l":3,"h":"Modernizations that work"},{"t":"p","h":"Second, what is your timeline for the project? Expectations will be set early, and we will be professional in our commitment to you. We do not want the project to interrupt you or the people that use the building day in, day out any more than needed."},{"t":"p","h":"Once we have discussed your needs, we will produce a modernization checklist and timeline for your approval, along with our contract. In this way we can provide you the absolute best service. If you are interested in finding out more about our modernization services just click the button below. We will be in touch to schedule a consultation."},{"t":"h","l":3,"h":"Our Process"},{"t":"h","l":2,"h":"We make working with us easy"},{"t":"p","h":"When it comes to a modernization there are lots of questions. We will help you get the answers you deserve in our simple three-step process."},{"t":"h","l":2,"h":"01."},{"t":"card","img":"","alt":"","title":"Request a Consult","text":"First, request a consultation. From there we get the details, plan a site visit and discuss your project in full.","href":""},{"t":"h","l":2,"h":"02."},{"t":"card","img":"","alt":"","title":"Cost Calculation","text":"Once we have everything we need and have answered all of your questions we supply you with a estimated cost.","href":""},{"t":"h","l":2,"h":"03."},{"t":"card","img":"","alt":"","title":"Signing the Contract","text":"Lastly, sign the contract and put your mind at ease. You may have a few questions, but overall it is handled.","href":""},{"t":"h","l":2,"h":"Let's Modernize!"},{"t":"p","h":"Our professional crew is waiting to provide unparalleled service and quality."},{"t":"btn","text":"Schedule Consult","href":"/contact-us"}]}
+{
+ "path": "/modernization",
+ "kind": "page",
+ "title": "Modernization Facts",
+ "date": "2024-11-08T16:43:06",
+ "img": "",
+ "excerpt": "Modernization Home We Believe Vision – To forever change the elevator industry […]",
+ "blocks": [
+  {
+   "t": "h",
+   "l": 1,
+   "h": "Modernization"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "We Believe"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Vision – To forever change the elevator industry by providing the highest quality and most innovative services and solutions for vertical transportation.",
+    "Mission - To lead in innovation by thinking beyond the box daily and using a systematic approach to guarantee high quality and responsiveness through which we will significantly reduce delivery and installation times, and improve service.",
+    "Our Values – World Class Innovation, Quality, Simplicity and Fair, Friendly Service."
+   ]
+  },
+  {
+   "t": "h",
+   "l": 3,
+   "h": "Schedule a Consult or Start Designing"
+  },
+  {
+   "t": "p",
+   "h": "Are you ready to start designing your elevator? You can download project specific drawings and specs by clicking RESOLUTE DESIGN STUDIO. You can also schedule a consult, lunch and learn, or factory tour."
+  },
+  {
+   "t": "btn",
+   "text": "RESOLUTE DESIGN STUDIO",
+   "href": "https://resolute-elevator-three.vercel.app/"
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Schedule Tour",
+   "text": "",
+   "href": "/schedule-a-factory-tour/"
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Lunch &amp; Learn",
+   "text": "",
+   "href": "/schedule-a-factory-tour/"
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "+1.919.903.0189",
+   "text": "",
+   "href": "tel:+19199030189"
+  },
+  {
+   "t": "gallery",
+   "imgs": [
+    {
+     "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/10/Elevator-Fixed-1.jpg",
+     "alt": "Stainless steel elevator doors with a floor 1 star marker"
+    },
+    {
+     "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Mod-Fixed-5.jpg",
+     "alt": "Stainless steel elevator doors with a copper-toned center panel"
+    },
+    {
+     "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Modernization-Fix-3.jpg",
+     "alt": "Digital hall indicator showing floor 10 beside wood paneling"
+    },
+    {
+     "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Modernization-Fixed-1.jpg",
+     "alt": "Elevator Buttons allow you to go up and down, but the number of elevators you design in the building is forever."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "h": "Modernizations of existing elevator can be an arduous proposition for the building owner, so we have chosen a better way. To ease the process Resolute Elevator always provides open and clear communication. We meet with you to discuss your needs and have a full inspection of the elevator unit in question before any other step. Together we determine the scope and best solution."
+  },
+  {
+   "t": "p",
+   "h": "We have over a decade of experience in elevator modernizations and as a result we know understanding your project’s specifics is crucial to its success. We will want to know why you need a modernization? We will ask if it is about cosmetic issues, code compliance, complete systems failure or all three."
+  },
+  {
+   "t": "h",
+   "l": 3,
+   "h": "We are professionals ready to work with you"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "100% Satisfaction Guarantee",
+    "Expert Engineering",
+    "Quality Components",
+    "Licensed Professionals"
+   ]
+  },
+  {
+   "t": "img",
+   "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Modernization-Fixed-4.jpg",
+   "alt": "We are professionals ready to work with you",
+   "w": 864,
+   "h": 576,
+   "href": ""
+  },
+  {
+   "t": "img",
+   "src": "https://darkturquoise-lion-454149.hostingersite.com/wp-content/uploads/2024/11/Modernization-Fixed-2.jpg",
+   "alt": "Brushed stainless steel elevator cab ceiling with recessed lights",
+   "w": 864,
+   "h": 576,
+   "href": ""
+  },
+  {
+   "t": "h",
+   "l": 3,
+   "h": "Modernizations that work"
+  },
+  {
+   "t": "p",
+   "h": "Second, what is your timeline for the project? Expectations will be set early, and we will be professional in our commitment to you. We do not want the project to interrupt you or the people that use the building day in, day out any more than needed."
+  },
+  {
+   "t": "p",
+   "h": "Once we have discussed your needs, we will produce a modernization checklist and timeline for your approval, along with our contract. In this way we can provide you the absolute best service. If you are interested in finding out more about our modernization services just click the button below. We will be in touch to schedule a consultation."
+  },
+  {
+   "t": "h",
+   "l": 3,
+   "h": "Our Process"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "We make working with us easy"
+  },
+  {
+   "t": "p",
+   "h": "When it comes to a modernization there are lots of questions. We will help you get the answers you deserve in our simple three-step process."
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "01."
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Request a Consult",
+   "text": "First, request a consultation. From there we get the details, plan a site visit and discuss your project in full.",
+   "href": ""
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "02."
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Cost Calculation",
+   "text": "Once we have everything we need and have answered all of your questions we supply you with a estimated cost.",
+   "href": ""
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "03."
+  },
+  {
+   "t": "card",
+   "img": "",
+   "alt": "",
+   "title": "Signing the Contract",
+   "text": "Lastly, sign the contract and put your mind at ease. You may have a few questions, but overall it is handled.",
+   "href": ""
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "h": "Let's Modernize!"
+  },
+  {
+   "t": "p",
+   "h": "Our professional crew is waiting to provide unparalleled service and quality."
+  },
+  {
+   "t": "btn",
+   "text": "Schedule Consult",
+   "href": "/contact-us"
+  }
+ ]
+}

@@ -55,7 +55,7 @@ export default function Form({ fields, submit, title }: { fields: FormField[]; s
           const fid = `${id}-${i}`;
           const req = f.required;
           const full = ['textarea', 'checkbox', 'radio', 'file-upload', 'name', 'address'].includes(f.type) || f.label.length > 34;
-          if (f.type === 'divider') return <h3 className="frm-h" key={i}>{f.label}</h3>;
+          if (f.type === 'divider') return <h2 className="frm-h" key={i}>{f.label}</h2>;
           let ctl: ReactNode;
           if (f.type === 'address') {
             ctl = (

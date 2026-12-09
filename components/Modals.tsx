@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { docIcon, EMAIL } from './data';
 import { sendRequest } from '../lib/send';
@@ -16,18 +16,34 @@ const forms: Record<ModalKey, ModalForm> = {
 export default function Modals() {
   const [m, setM] = useState<ModalKey | null>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const card = useRef<HTMLFormElement>(null);
+  const back = useRef<HTMLElement | null>(null); // the button that opened the dialog, to give focus back on close
   useEffect(() => {
     const click = (e: MouseEvent) => {
       const b = (e.target as Element | null)?.closest<HTMLElement>('[data-modal]');
       const k = b?.dataset.modal;
-      if (b && (k === 'client' || k === 'capabilities')) { e.preventDefault(); setStatus('idle'); setM(k); }
+      if (b && (k === 'client' || k === 'capabilities')) { e.preventDefault(); back.current = document.activeElement as HTMLElement | null; setStatus('idle'); setM(k); }
     };
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setM(null);
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setM(null); return; }
+      const c = card.current;
+      if (e.key !== 'Tab' || !c) return;
+      // keep Tab inside the open dialog
+      const f = [...c.querySelectorAll<HTMLElement>('button, input:not([name="website"]), a[href]')].filter((el) => !(el as HTMLButtonElement).disabled);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1], at = document.activeElement;
+      if (!c.contains(at) || (e.shiftKey && at === first)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    };
     document.addEventListener('click', click);
     document.addEventListener('keydown', key);
     return () => { document.removeEventListener('click', click); document.removeEventListener('keydown', key); };
   }, []);
-  useEffect(() => { document.body.style.overflow = m ? 'hidden' : ''; }, [m]);
+  useEffect(() => {
+    document.body.style.overflow = m ? 'hidden' : '';
+    if (m) card.current?.querySelector<HTMLElement>('input:not([name="website"])')?.focus();
+    else { back.current?.focus?.(); back.current = null; }
+  }, [m]);
   if (!m) return null;
   const f = forms[m];
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -47,14 +63,14 @@ export default function Modals() {
   };
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && setM(null)} role="dialog" aria-modal="true" aria-label={f.title}>
-      <form className="m-card" onSubmit={submit}>
-        <button type="button" className="m-x" aria-label="Close this module" onClick={() => setM(null)}>×</button>
+      <form className="m-card" ref={card} onSubmit={submit}>
+        <button type="button" className="m-x" aria-label="Close" onClick={() => setM(null)}>×</button>
         {f.icon && <Image className="m-ic" src={docIcon} alt="" width={64} height={83} />}
         <h3>{status === 'sent' ? 'Thank you!' : f.title}</h3>
         {status === 'sent' ? (
           <>
             <p role="status">We received your request and will be in touch soon.</p>
-            <button className="btn red" type="button" onClick={() => setM(null)}>Close</button>
+            <button className="btn red" type="button" autoFocus onClick={() => setM(null)}>Close</button>
           </>
         ) : (
           <>

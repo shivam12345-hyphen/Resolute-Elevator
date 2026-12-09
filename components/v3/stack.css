@@ -1,0 +1,25 @@
+.v3 .stk-lead{max-width:30ch;margin:0 auto clamp(48px,7vw,96px);text-align:center;font-family:var(--hd);font-weight:600;font-size:clamp(26px,3.4vw,46px);line-height:1.22;letter-spacing:-.02em}
+.v3 .stk-lead span{color:rgba(255,255,255,.28);transition:color .5s var(--e)}
+.v3 .stk-lead span.on{color:#fff}
+.v3 .stk-lead span.on.hl-y{color:var(--y)}
+.v3 .stk-lead span.on.hl-r{color:var(--r)}
+.v3 .stk{position:relative}
+.v3 .stk-c{--cv:0;position:sticky;top:calc(92px + var(--i)*16px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:stretch;
+  min-height:clamp(420px,52vh,520px);margin-bottom:28px;padding:14px;border-radius:24px;background:#17181b;border:1px solid rgba(255,255,255,.07);
+  transform-origin:50% 0;transform:scale(calc(1 - var(--cv)*.055));filter:brightness(calc(1 - var(--cv)*.5));will-change:transform}
+.v3 .stk-c:last-child{margin-bottom:0}
+.v3 .stk-img{position:relative;min-height:320px;border-radius:14px;overflow:hidden;background:#222428}
+.v3 .stk-img img{object-fit:cover;transition:transform 1.2s var(--e)}
+.v3 .stk-c:hover .stk-img img{transform:scale(1.04)}
+.v3 .stk-b{display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,2vw,28px) clamp(4px,2vw,32px) clamp(8px,2vw,28px) 0}
+.v3 .stk-b h3{font-family:var(--hd);font-size:clamp(28px,3.2vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:700;color:#fff}
+.v3 .stk-tag{margin-top:10px;font-family:var(--hd);font-size:clamp(18px,1.7vw,24px);font-weight:500;color:rgba(255,255,255,.5)}
+.v3 .stk-b p{max-width:44ch;margin:22px 0 30px;font-size:17px;line-height:1.65;color:rgba(255,255,255,.68)}
+.v3 .stk-b .btn{align-self:flex-start}
+@media (max-width:900px){
+ .v3 .stk-c{grid-template-columns:1fr;top:calc(76px + var(--i)*10px);min-height:0;gap:18px}
+ .v3 .stk-img{min-height:0;aspect-ratio:16/10}
+ .v3 .stk-b{padding:4px 12px 14px}
+ .v3 .stk-b p{margin:14px 0 22px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.v3 .stk-c{transform:none;filter:none}.v3 .stk-lead span{color:#fff;transition:none}.v3 .stk-lead span.hl-y{color:var(--y)}.v3 .stk-lead span.hl-r{color:var(--r)}}

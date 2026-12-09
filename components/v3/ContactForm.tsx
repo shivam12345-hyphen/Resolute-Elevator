@@ -23,7 +23,7 @@ export default function ContactForm() {
       <fieldset><legend>What do you need?</legend><div className="chips2">{types.map((t) => <button type="button" key={t} className={t === type ? 'on' : ''} onClick={() => setType(t)}>{t}</button>)}</div></fieldset>
       <fieldset><legend>Best time to call</legend><div className="chips2">{slots.map((t) => <button type="button" key={t} className={t === slot ? 'on' : ''} onClick={() => setSlot(t)}>{t}</button>)}</div></fieldset>
       <label>Project details<textarea name="msg" rows={3} placeholder="Floors, location, timeline…" /></label>
-      <button className="btn y" type="submit">Request consultation →</button>
+      <button className="btn y" type="submit"><span className="bt" data-t="Request consultation"><span>Request consultation</span></span></button>
       <p className="note">{sent ? 'Opening your email app to send this to the team.' : 'Our team will get back to you by phone or email.'}</p>
     </form>
   );

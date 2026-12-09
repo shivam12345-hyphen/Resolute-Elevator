@@ -6,21 +6,58 @@ import Reveal from '@/components/v3/Reveal';
 import WordReveal from '@/components/Reveal';
 import Nav from '@/components/Nav';
 import HeroCard from '@/components/v3/HeroCard';
-import Carousel from '@/components/v3/Carousel';
 import Picker from '@/components/v3/Picker';
 import ContactForm from '@/components/v3/ContactForm';
 import Footer from '@/components/Footer';
 import Modals from '@/components/Modals';
-import { footer as siteFooter, DESIGN_STUDIO, PROJECTS_URL, CONSULT_URL } from '@/components/data';
+import { footer as siteFooter, DESIGN_STUDIO, PROJECTS_URL, CONSULT_URL, PHONE_HREF } from '@/components/data';
 import { SITE_URL } from '@/lib/site';
 import type { CSSVars } from '@/lib/types';
 import {
-  UP, PHONE, EMAIL, ADDRESS, LOGO_WHITE, ticker, services, stats, steps, deliverables,
-  projects, audiences, faqs, posts, badges, certs,
+  UP, PHONE, EMAIL, ADDRESS, clients, stats, steps, deliverables,
+  projects, audiences, faqs, posts, blogLead, badges, certs, why,
 } from '@/components/v3/data';
 import SmartLink from '@/components/SmartLink';
+import { about } from '@/components/data';
+import SystemStack from '@/components/v3/SystemStack';
+import SiteFX from '@/components/v3/SiteFX';
+import DrawingViewer from '@/components/v3/DrawingViewer';
+import { Arr, Up, Check, icons } from '@/components/v3/Ui';
+
+/* certification marks: award, shield, badge, cap — one per credential in the trust strip */
+const BADGE_PATHS = [
+  <><circle cx="12" cy="9" r="6" /><path d="m8.6 14 -1.6 8 5 -3 5 3 -1.6 -8" /><path d="m9.6 9 1.7 1.7 3.1 -3.3" /></>,
+  <><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4 -1.3 7.5 -4.9 7.5 -9.5V6z" /><path d="m8.8 12 2.3 2.3 4.2 -4.6" /></>,
+  <><path d="M12 2.8 14.3 4l2.6 -.2 1.2 2.3 2.3 1.2 -.2 2.6L21.4 12l-1.2 2.3.2 2.6 -2.3 1.2 -1.2 2.3 -2.6 -.2L12 21.4 9.7 20.2l-2.6 .2 -1.2 -2.3 -2.3 -1.2 .2 -2.6L2.6 12l1.2 -2.3 -.2 -2.6 2.3 -1.2 1.2 -2.3 2.6 .2z" /><path d="m8.8 12 2.3 2.3 4.2 -4.6" /></>,
+  <><path d="m2.5 9 9.5 -4.5L21.5 9 12 13.5z" /><path d="M6.5 11.2V16c0 1.4 2.5 2.8 5.5 2.8s5.5 -1.4 5.5 -2.8v-4.8" /><path d="M21.5 9v5.5" /></>,
+];
+const BadgeIcon = ({ i }: { i: number }) => (
+  <svg className="bdg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{BADGE_PATHS[i % BADGE_PATHS.length]}</svg>
+);
+
 
 const n = (i: number) => String(i + 1).padStart(2, '0');
+const LANES = [
+  { k: 'trad', t: 'Traditional elevator', d: 'Starts after the shaft is ready', end: 90, endLabel: 'Ready to use', bars: [
+    ['Shaft built on site', 0, 32], ['Equipment delivered', 32, 40], ['Field assembly, piece by piece', 40, 72], ['Trade coordination and testing', 72, 90]] },
+  { k: 'mod', t: 'Modular elevator', d: 'Built in the factory in parallel', end: 62, endLabel: 'Ready to use', bars: [
+    ['Built and tested in the factory', 0, 40], ['Set in a day', 40, 44], ['Commissioning', 44, 54], ['Used for materials and trades', 54, 62]] },
+] as { k: string; t: string; d: string; end: number; endLabel: string; bars: [string, number, number][] }[];
+
+const RES = {
+  'Resolute Design Studio': DESIGN_STUDIO,
+  Drawings: '/drawings-2/all-drawings/',
+  'Licenses & Certificates': '/licenses-certificates',
+  'Industry Links': '/industry-links',
+} as Record<string, string>;
+const PRO = {
+  Architects: '/professionals/architects/',
+  'Developer / Owner': '/professionals/developer-owner/',
+  'General Contractor': '/professionals/contractors/',
+  'Elevator Consultant': '/professionals/elevator-consultant/',
+} as Record<string, string>;
+const MAP = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&output=embed`;
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
 
 // the drone film behind the hero; its first frame is the poster, so the hand-off is invisible
 const HERO_VIDEO = '/video/resolute-website.mp4';
@@ -46,8 +83,9 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG) }} />
       <Modals />
       <Nav />
+      <SiteFX />
 
-      {/* HERO (kept) */}
+      {/* HERO */}
       <section className="hero">
         <HeroVideo src={HERO_VIDEO} poster={HERO_POSTER} />
         <div className="hero-shade" />
@@ -55,131 +93,179 @@ export default function Home() {
           <div className="hero-l">
             <span className="badge"><i className="dot" /> Welcome to Resolute Elevator</span>
             <h1 aria-label="Innovative Elevator Solutions">{['Innovative', 'Elevator', 'Solutions'].map((w, i) => (<span className="w" key={w} aria-hidden="true"><span className={w === 'Elevator' ? 'y' : ''} style={{ '--i': i } as CSSVars}>{w}</span></span>))}</h1>
-            <p>The factory-built Resolute Elevator System installs in days, not months. We are an industry leader in new installations, modernizations, and elevator maintenance, with a focus on quality, innovation, and simplicity.</p>
+            <p>The Factory-Built Resolute Elevator System installs in days not months.<br />We are industry leaders in new installations, modernizations, and elevator maintenance. Experience Quality, Innovation, and Simplicity</p>
+            <p>For a new elevator project click RESOLUTE DESIGN STUDIO below to create project specific, downloadable drawings or view some of our projects.</p>
             <div className="cta-row">
-              <SmartLink className="btn y" href={DESIGN_STUDIO} target="_blank" rel="noopener">Resolute Design Studio ↗</SmartLink>
-              <SmartLink className="btn glass" href={PROJECTS_URL}>View Projects →</SmartLink>
+              <SmartLink className="btn y up" href={DESIGN_STUDIO} target="_blank" rel="noopener">Resolute Design Studio <Up /></SmartLink>
+              <SmartLink className="btn glass" href={PROJECTS_URL}>View Projects <Arr /></SmartLink>
             </div>
           </div>
           <HeroCard />
         </div>
         <div className="trust">
-          <div>{badges.map((b) => <span key={b}>{b}</span>)}</div>
+          <div>{badges.map((b, i) => <span key={b}><BadgeIcon i={i} />{b}</span>)}</div>
         </div>
       </section>
 
-      {/* TICKER */}
-      <div className="ticker"><div>{[...ticker, ...ticker, ...ticker, ...ticker].map((t, i) => <span key={i}>{t}</span>)}</div></div>
-
       {/* ABOUT */}
       <section className="sec" id="about">
-        <div className="wrap">
-          <Reveal className="label">About Resolute</Reveal>
-          <WordReveal as="h2" className="stmt" split>
-            We are a factory-built elevator company in Burlington, NC, <span className="soft">redefining how elevators are designed, manufactured, and delivered.</span>
-          </WordReveal>
-          <div className="about-grid">
-            <Reveal className="about-img">
-              <Image src={`${UP}/2025/12/Hitt-Fixed-8-scaled.jpg`} alt="A Resolute Elevator System rising beside a crane at sunset" fill quality={85} sizes="(max-width:900px) 100vw, 45vw" />
-              <span className="cap">Resolute Elevator System, crane day</span>
-            </Reveal>
-            <Reveal className="about-txt" delay={100}>
-              <p>Our factory-built modular systems help architects, developers, contractors, and owners simplify construction, improve coordination, and gain confidence in their projects. Experience quality, experience innovation, experience simplicity.</p>
-              <p>Our team is a field leader, ready to provide high-quality solutions, with fair and friendly service from the first call to the last inspection.</p>
-              <SmartLink className="btn dark" href={CONSULT_URL}>Schedule Consultation →</SmartLink>
+        <div className="wrap about-grid">
+          <Reveal className="about-media">
+            <div className="ab-1" data-par="0.05"><Image src={`${UP}/2025/12/Hitt-Fixed-8-scaled.jpg`} alt="A Resolute Elevator System rising beside a crane at sunset" fill quality={85} sizes="(max-width:900px) 100vw, 42vw" /></div>
+            <div className="ab-2" data-par="0.09"><Image src={`${UP}/2026/02/Hitt-Fixed-11-scaled.jpg`} alt="" fill quality={80} sizes="(max-width:900px) 45vw, 20vw" /></div>
+          </Reveal>
+          <div className="about-txt">
+            <Reveal className="label">About Us</Reveal>
+            <WordReveal as="h2" className="stmt" split data-scrub="">
+              <span className="r">Resolute</span>{about.title.replace(/^Resolute/, '')}
+            </WordReveal>
+            <Reveal delay={200}>
+              {about.paras.map((t) => <p key={t}>{t}</p>)}
+              <ul className="ticks">
+                {about.values.map((t) => <li key={t}><i><Check /></i>{t}</li>)}
+              </ul>
+              <div className="about-foot">
+                <SmartLink className="btn dark" href={CONSULT_URL}>Schedule Consultation</SmartLink>
+                <SmartLink className="call" href={PHONE_HREF}><i>{icons.phone}</i><span><small>Call Us</small>{PHONE}</span></SmartLink>
+              </div>
             </Reveal>
           </div>
-          <div className="stats">
-            {stats.map(([big, unit, t, d], i) => (
-              <Reveal className="stat" key={t} delay={i * 80}>
-                <b>{big}{unit && <small>{unit}</small>}</b><h4>{t}</h4><p>{d}</p>
+        </div>
+      </section>
+
+      {/* SYSTEMS & SERVICES */}
+      <section className="sec dark-sec sys-sec" id="systems">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <Reveal className="label">Products and Services</Reveal>
+              <WordReveal as="h2" className="h2 hr" split delay={100}>Faster. Easier. Better. Built Resolute</WordReveal>
+            </div>
+          </div>
+          <SystemStack />
+          <div className="stats" aria-label="Resolute at a glance">
+            {stats.map(([t, d], i) => (
+              <Reveal className="stat" key={t} delay={i * 100}>
+                <h3>{t}</h3>
+                <p>{d}</p>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SERVICES CAROUSEL */}
-      <section className="sec nopt" id="systems">
+      {/* PROCESS */}
+      <section className="sec proc-sec" id="process">
         <div className="wrap">
-          <Reveal className="label">Systems &amp; services</Reveal>
-          <Reveal as="h2" className="h2">Faster. Easier. Better. <span>Built Resolute.</span></Reveal>
-          <Reveal as="p" className="sub">Resolute Modular Elevator Systems are factory-built and engineered for faster, easier delivery, built “from the tower up.”</Reveal>
+          <div className="proc">
+            <div>
+              <Reveal className="label">How it works</Reveal>
+              <WordReveal as="h2" className="h2 hr" split delay={100}>You see the drawings before you see the crane</WordReveal>
+              <ol className="steps">
+                {steps.map(([t, d], i) => (
+                  <Reveal as="li" key={t} delay={i * 100}><span>{n(i)}</span><div><h3>{t}</h3><p>{d}</p></div></Reveal>
+                ))}
+              </ol>
+              <Reveal delay={200}><SmartLink className="btn y" href="#contact">Start with a consult</SmartLink></Reveal>
+            </div>
+            <Reveal className="sheet" delay={200}>
+              <DrawingViewer />
+            </Reveal>
+          </div>
+          <div className="proc-links">
+            {deliverables.map(([t, d], i) => (
+              <Reveal as="a" key={t} className="pl" href={RES[t]} delay={i * 100} {...(RES[t].startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+                <b>{t}</b><span>{d}</span><i><Up size={14} /></i>
+              </Reveal>
+            ))}
+          </div>
         </div>
-        <Carousel pin count={services.length}>
-          {services.map((s, i) => (
-            <SmartLink className="cc" href="#contact" key={s.t}>
-              <div className="cc-img"><Image src={s.img} alt={s.t} fill quality={85} sizes="400px" /><span className="cc-n">{n(i)}</span></div>
-              <div className="cc-b"><h3>{s.t}</h3><span className="tag">{s.tag}</span><p>{s.d}</p><span className="link-arrow">View more →</span></div>
-            </SmartLink>
-          ))}
-        </Carousel>
       </section>
 
-      {/* PROCESS */}
-      <section className="sec dark-sec" id="process">
-        <div className="wrap proc">
-          <div>
-            <Reveal className="label">How it works</Reveal>
-            <Reveal as="h2" className="h2">You see the drawings before you see the crane</Reveal>
-            <ol className="steps">
-              {steps.map(([t, d], i) => (
-                <Reveal as="li" key={t} delay={i * 70}><span>{n(i)}</span><div><h4>{t}</h4><p>{d}</p></div></Reveal>
-              ))}
-            </ol>
+      {/* SCHEDULE: traditional vs modular */}
+      <section className="sec sch-sec" id="schedule">
+        <div className="wrap">
+          <div className="sch-head">
+            <WordReveal as="h2" className="h2 hr" split delay={100}>The elevator should not be the last thing on the schedule</WordReveal>
+            <Reveal as="p" className="sub" delay={200}>A conventional elevator waits for the shaft, then gets built piece by piece in the field. A modular one is built in the factory while the building goes up, then set in a day.</Reveal>
           </div>
-          <Reveal className="report" delay={120}>
-            <div className="rp-h"><b>Resolute Design Studio</b><span>Resources</span></div>
-            {deliverables.map(([t, d]) => (
-              <div className="rp-r" key={t}><div><b>{t}</b><span>{d}</span></div><i>↗</i></div>
+          <Reveal className="gnt" delay={200} data-play="">
+            {LANES.map((l) => (
+              <div className={`gnt-l ${l.k}`} key={l.k}>
+                <div className="gnt-t"><b>{l.t}</b><span>{l.d}</span></div>
+                <div className="gnt-track">
+                  {l.bars.map(([name, a, b], i) => (
+                    <span className={`gnt-bar${b > 50 ? " lf" : ""}`} key={name} style={{ '--a': a, '--b': b, '--i': i } as CSSVars}><s /><em>{name}</em></span>
+                  ))}
+                  <i className="gnt-done" style={{ '--a': l.end } as CSSVars}><u>{l.endLabel}</u></i>
+                </div>
+              </div>
             ))}
-            <SmartLink className="btn y" href="#contact">Start with a consult →</SmartLink>
           </Reveal>
         </div>
       </section>
 
       {/* SYSTEMS PICKER */}
-      <section className="sec">
+      <section className="sec bg-w pk-sec">
         <div className="wrap">
           <Reveal className="label">Systems library</Reveal>
-          <Reveal as="h2" className="h2">Three systems, <span>compared honestly</span></Reveal>
-          <Reveal as="p" className="sub">Every system has a best use. Here is how they stack up, before anyone tries to sell you one.</Reveal>
-          <Reveal delay={100}><Picker /></Reveal>
+          <WordReveal as="h2" className="h2 hr" split delay={100}>Three systems, compared honestly</WordReveal>
+          <Reveal as="p" className="sub wide" delay={200}>Every system has a best use. Here is how they stack up, before anyone tries to sell you one.</Reveal>
+          <Reveal className="pk-in"><Picker /></Reveal>
         </div>
       </section>
 
-      {/* PROJECTS CAROUSEL */}
-      <section className="sec nopt" id="projects">
-        <div className="wrap head">
-          <div>
-            <Reveal className="label">Recent work</Reveal>
-            <Reveal as="h2" className="h2">Explore our diverse range of projects</Reveal>
-            <Reveal as="p" className="sub">The system suits low- or mid-rise projects, and the team also handles modernizations.</Reveal>
+      {/* PROJECTS */}
+      <section className="sec" id="projects">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <Reveal className="label">Our projects</Reveal>
+              <WordReveal as="h2" className="h2 hr" split delay={100}>Explore our diverse range of projects</WordReveal>
+              <Reveal as="p" className="sub" delay={200}>The Resolute Elevator System can be a part of any low or mid-rise project. We also have a great team ready to help with your modernization.</Reveal>
+            </div>
+            <Reveal delay={200}><SmartLink className="btn ghost" href={PROJECTS_URL}>View all projects</SmartLink></Reveal>
           </div>
-          <SmartLink className="btn dark" href={PROJECTS_URL}>View all projects →</SmartLink>
+          <div className="pgrid" data-ghost="Our work" data-drift="360">
+            {projects.map((p, i) => (
+              <Reveal as="a" href={p.href} className="wk" key={p.t} delay={(i % 2) * 100} data-lift={i % 2 ? '-0.14' : '0.06'}>
+                <div className="wk-img" data-par="0.06">
+                  <Image src={p.img} alt={p.alt} fill quality={85} sizes="(max-width:900px) 100vw, 46vw" />
+                  <span className="wk-go" aria-hidden="true"><Up size={18} /></span>
+                </div>
+                <div className="wk-b">
+                  <div>
+                    <h3>{p.t}</h3>
+                    <span className="wk-m">{p.d}</span>
+                  </div>
+                  <span className="wk-chip">View more</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
-        <Carousel pin count={projects.length}>
-          {projects.map((p) => (
-            <SmartLink className="cc wide" href="#contact" key={p.t}>
-              <div className={`cc-img ${p.img ? '' : 'plain'}`}>
-                {p.img ? <Image src={p.img} alt={p.t} fill quality={85} sizes="560px" /> : <Image className="plogo" src={LOGO_WHITE} alt="Resolute Elevator" width={220} height={144} />}
-              </div>
-              <div className="cc-b"><span className="tag">{p.tag} · {p.meta}</span><h3>{p.t}</h3><p>{p.d}</p><span className="link-arrow">Read the project notes →</span></div>
-            </SmartLink>
-          ))}
-        </Carousel>
       </section>
 
       {/* WHO WE SERVE */}
-      <section className="sec nopt">
+      <section className="sec bg-w aud-sec">
         <div className="wrap">
-          <Reveal className="label">Who we serve</Reveal>
-          <Reveal as="h2" className="h2">How is Resolute Elevator different? <span>Why we are your best choice for elevators.</span></Reveal>
+          <div className="head">
+            <div>
+              <Reveal className="label">{why.label}</Reveal>
+              <WordReveal as="h2" className="h2 hr" split delay={100}>{why.title}</WordReveal>
+              <Reveal as="p" className="sub" delay={200}>{why.text}</Reveal>
+            </div>
+            <Reveal delay={200}><SmartLink className="btn ghost" href="/professionals">Meet the pros</SmartLink></Reveal>
+          </div>
           <div className="aud">
             {audiences.map(([t, d, img], i) => (
-              <Reveal className="aud-c" key={t} delay={i * 70}>
-                <div className="aud-img"><Image src={img} alt={t} fill quality={85} sizes="(max-width:900px) 100vw, 25vw" /><span>{n(i)}</span></div>
-                <h4>{t}</h4><p>{d}</p>
+              <Reveal as="a" href={PRO[t] || '/professionals'} className="aud-c" key={t} style={{ '--i': i }}>
+                <div className="aud-img">
+                  <Image src={img} alt={t} fill quality={85} sizes="(max-width:900px) 100vw, 25vw" />
+                  <h3>{t}</h3>
+                  <span className="aud-go" aria-hidden="true"><Arr /></span>
+                </div>
+                <p>{d}</p>
               </Reveal>
             ))}
           </div>
@@ -188,31 +274,35 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="sec nopt">
+      <section className="sec">
         <div className="wrap faq-wrap">
-          <div>
-            <Reveal className="label">Questions</Reveal>
-            <Reveal as="h2" className="h2">Frequently <span>asked questions</span></Reveal>
-            <Reveal as="p" className="sub">Something else? Call <SmartLink className="u" href="tel:+19199030189">{PHONE}</SmartLink>.</Reveal>
+          <div className="faq-l">
+            <WordReveal as="h2" className="h2 hr" split delay={100}>Frequently asked questions</WordReveal>
+            <Reveal as="p" className="sub" delay={200}>Something else? Call <SmartLink className="u" href={PHONE_HREF}>{PHONE}</SmartLink>.</Reveal>
           </div>
-          <Reveal className="faq" delay={100}>
+          <Reveal className="faq" delay={200}>
             {faqs.map(([q, a]) => <details key={q}><summary>{q}<i /></summary><p>{a}</p></details>)}
           </Reveal>
         </div>
       </section>
 
       {/* JOURNAL */}
-      <section className="sec nopt" id="journal">
+      <section className="sec bg-w" id="journal">
         <div className="wrap">
           <div className="head">
-            <div><Reveal className="label">Resources</Reveal><Reveal as="h2" className="h2">Articles &amp; blog posts</Reveal></div>
-            <SmartLink className="btn ghost" href="/blog/">All posts →</SmartLink>
+            <div>
+              <Reveal className="label">News &amp; blog</Reveal>
+              <WordReveal as="h2" className="h2 hr" split delay={100}>Articles &amp; blog posts</WordReveal>
+              <Reveal as="p" className="sub" delay={200}>{blogLead}</Reveal>
+            </div>
+            <Reveal delay={200}><SmartLink className="btn ghost" href="/blog/">All posts</SmartLink></Reveal>
           </div>
           <div className="posts">
-            {posts.map(([t, c, img, href], i) => (
-              <Reveal as="a" href={href} className="post" key={t} delay={i * 70}>
+            {posts.map(({ t, img, href }, i) => (
+              <Reveal as="a" href={href} className="post" key={t} style={{ '--i': i }}>
                 <div className="post-img"><Image src={img} alt={t} fill sizes="(max-width:900px) 100vw, 25vw" /></div>
-                <span className="tag">{c}</span><h4>{t}</h4><span className="link-arrow">Read more →</span>
+                <h3>{t}</h3>
+                <span className="rm">Read more <Arr /></span>
               </Reveal>
             ))}
           </div>
@@ -220,20 +310,37 @@ export default function Home() {
       </section>
 
       {/* CONTACT */}
-      <section className="sec nopt" id="contact">
+      <section className="sec" id="contact">
         <div className="wrap contact">
-          <Reveal>
-            <div className="label">Let&apos;s build together</div>
-            <h2 className="h2">Let&apos;s build together! <span>Great products and great customer service.</span></h2>
-            <div className="cinfo">
-              <SmartLink href="tel:+19199030189"><small>Call</small>{PHONE}</SmartLink>
-              <SmartLink href={`mailto:${EMAIL}`}><small>Email</small>{EMAIL}</SmartLink>
-              <span><small>Factory &amp; office</small>{ADDRESS}</span>
-            </div>
-          </Reveal>
-          <Reveal className="fcard" delay={100}><h3>Schedule Consult</h3><ContactForm /></Reveal>
+          <div>
+            <WordReveal as="h2" className="h2 hr" split delay={100}>Let&apos;s build together!</WordReveal>
+            <Reveal as="p" className="sub" delay={200}>We provide great products and customer service every time.</Reveal>
+            <Reveal delay={300}>
+              <div className="cinfo">
+                <SmartLink href={PHONE_HREF}><i>{icons.phone}</i><span><small>Call</small>{PHONE}</span></SmartLink>
+                <SmartLink href={`mailto:${EMAIL}`}><i>{icons.mail}</i><span><small>Email</small>{EMAIL}</span></SmartLink>
+                <SmartLink href={MAP_LINK} target="_blank" rel="noopener"><i>{icons.pin}</i><span><small>Factory &amp; office</small>{ADDRESS}</span></SmartLink>
+              </div>
+              <div className="mapc">
+                <iframe src={MAP} title="Map showing the Resolute Elevator factory and office in Burlington, NC" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              </div>
+            </Reveal>
+          </div>
+          <Reveal className="fcard" delay={200}><h3>Schedule a consult</h3><ContactForm /></Reveal>
         </div>
       </section>
+
+      {/* RIBBON */}
+      <div className="ticker" role="region" aria-label="Clients we have built for">
+        <div>
+          {[...clients, ...clients, ...clients, ...clients].map((c, i) => (
+            <span key={i} aria-hidden={i >= clients.length || undefined}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.src} alt={i < clients.length ? c.n : ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+            </span>
+          ))}
+        </div>
+      </div>
 
       <Footer />
     </main>

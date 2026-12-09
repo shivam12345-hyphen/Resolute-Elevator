@@ -29,7 +29,7 @@ Needs Node 20.9 or newer (`.nvmrc` pins 22).
 | `lib/aliases.json` | Old or broken links from the WordPress site and the page each one now goes to (permanent redirects). |
 | `lib/site.ts` | Site address, no-index switch and media location (read from the environment). |
 | `app/globals.css` | All styling, light and dark. |
-| `public/` | Logos, hero video and poster, fonts (Manrope, self-hosted), social preview image. |
+| `public/` | Logos, hero video and poster, fonts (DM Sans and Red Hat Display, self-hosted), social preview image. |
 | `app/api/contact/route.ts` | Receives the contact and request forms and e-mails them. |
 
 Design Studio is a separate site (https://resolute-elevator-three.vercel.app/); the menu links to it.
@@ -76,8 +76,7 @@ Design Studio is a separate site (https://resolute-elevator-three.vercel.app/); 
   `public/og.png`) are simple placeholders (elevator doors). Replace the files with the final artwork, same names.
 - The hero video is 480p. Replace `public/video/resolute-install.mp4` (and its poster) with a sharper file when available.
 - The phone number on the site is set in `components/data.ts` (`PHONE`, `PHONE_HREF`); check it is the right one.
-- Some menu links come from the old WordPress site and still point at `…__trashed` addresses; they work, but
-  the pages should be renamed in `content/` and listed in `lib/aliases.json` when convenient.
+- The five About Us pages (Quality, Safety, Service, Project Management, Cost Savings) live at `/about-us/…`; their old WordPress `…__trashed` addresses redirect there (`lib/aliases.json`).
 - Throwaway helper pages (photo picker, previews) live in `_old-html/dev-helpers/`, outside `public/`, so they are not deployed.
 - Internal links go through `components/SmartLink.tsx` (Next's `<Link>` for site pages, a plain link for outside addresses, `mailto:` and `#anchors`).
 - `_old-html/` holds earlier drafts, the pre-TypeScript `.js` files and helper files. It is not part of the site and can be deleted.

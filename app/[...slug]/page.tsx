@@ -19,9 +19,79 @@ export function generateStaticParams() {
 const PROJECTS_INTRO = 'The Resolute Elevator System can be a part of any low or mid-rise project. We also have a great team ready to help with your modernization.';
 const BLOG_INTRO = 'The Resolute Elevator System – Modernization – Maintenance: Experience Quality, Experience Innovation, Experience Simplicity';
 
+// The site nav already covers these: a short heading right under the title followed by a list that is only links.
+function dropLinkList(blocks: ContentBlock[]) {
+  for (let i = 0; i < Math.min(blocks.length - 1, 3); i++) {
+    const h = blocks[i];
+    const u = blocks[i + 1];
+    if (h.t === 'h' && (h.l || 2) <= 2 && u.t === 'ul' && u.items.length > 0
+      && u.items.every((it) => /^\s*<a\b[^>]*href="(?!#)[^"]*"[^>]*>[\s\S]*<\/a>\s*$/i.test(it))
+      && blocks.length - i - 2 >= 3) {
+      blocks.splice(i, 2);
+      return;
+    }
+  }
+}
+
+// The repeated "Get your drawings… / Start designing…" panel (text, button, Schedule Tour / Lunch & Learn / phone cards)
+// that opens most pages: the closing call-to-action and the nav already cover it.
+function dropTopCta(blocks: ContentBlock[]) {
+  for (let i = 0; i < Math.min(blocks.length, 6); i++) {
+    const h = blocks[i];
+    if (h.t !== 'h' || !/schedule a consult|get your drawings|start designing/i.test(plain(h.h))) continue;
+    let e = i + 1;
+    const part = (b: ContentBlock) => ['p', 'btn', 'card'].includes(b.t) || (b.t === 'ul' && b.items.every((it) => /<a\b/i.test(it)));
+    while (e < blocks.length && part(blocks[e])) e++;
+    if (blocks.slice(i + 1, e).some((b) => b.t === 'btn' || b.t === 'card' || b.t === 'ul') && blocks.length - e >= 3) blocks.splice(i, e - i);
+    return;
+  }
+}
+
+// The live site shows a sidebar on most pages: a card of links (Our Products / We Believe / Learn More /
+// Categories) and a call-to-action card (Start Designing... / Still Have Questions?). They arrive at the top of
+// the page content; lift them out so they can be laid out as a sidebar.
+const ASIDE_CTA = /schedule a consult|get your drawings|start designing|still have|you still have a quest/i;
+function takeAside(blocks: ContentBlock[]): ContentBlock[] | null {
+  const limit = Math.min(blocks.length - 3, 4);
+  for (let m = 0; m < limit; m++) {
+    const h = blocks[m], u = blocks[m + 1], c = blocks[m + 2];
+    if (h.t !== 'h' || h.l !== 2 || u.t !== 'ul' || c.t !== 'h' || !ASIDE_CTA.test(plain(c.h))) continue;
+    let e = m + 3;
+    const part = (b: ContentBlock) => ['p', 'btn', 'card'].includes(b.t) || (b.t === 'ul' && b.items.every((it) => /<a\b/i.test(it)));
+    while (e < blocks.length && part(blocks[e])) e++;
+    if (!blocks.slice(m + 3, e).some((b) => b.t === 'btn' || b.t === 'card' || b.t === 'ul') || blocks.length - e < 3) return null;
+    return blocks.splice(m, e - m);
+  }
+  return null;
+}
+
+// image + heading + blurb + "View More" repeated down a page becomes a row of cards, so the pictures stay a sensible size.
+function cardify(blocks: ContentBlock[]) {
+  for (let i = 0; i < blocks.length - 3; i++) {
+    const [im, h, p, more] = [blocks[i], blocks[i + 1], blocks[i + 2], blocks[i + 3]];
+    if (im.t === 'img' && im.href && h.t === 'h' && p.t === 'p' && more.t === 'p' && /view more/i.test(plain(more.h))) {
+      blocks.splice(i, 4, { t: 'card', img: im.src, alt: im.alt || '', title: h.h, text: p.h, href: im.href });
+    }
+  }
+}
+
+// Headings keep their look (b.l) but their HTML level (b.sl) never skips one, so the outline stays valid: h1 title, then h2, h3, ...
+function fixOutline(blocks: ContentBlock[]) {
+  let prev = 1;
+  for (const b of blocks) {
+    if (b.t === 'card') { b.hl = Math.min(3, prev + 1); prev = Math.max(prev, b.hl); continue; }
+    if (b.t !== 'h') continue;
+    b.sl = Math.min(Math.max(b.l || 2, 2), prev + 1);
+    prev = b.sl;
+  }
+}
+
 // Title + the blocks left over once a leading H1 has been lifted into the hero.
 function split(rec: PageRecord | null, meta: IndexItem) {
   const blocks: ContentBlock[] = rec ? [...rec.blocks] : [];
+  if (meta.kind === 'page') cardify(blocks);
+  const aside = meta.kind === 'page' ? takeAside(blocks) : null;
+  if (meta.kind === 'page' && !aside) { dropLinkList(blocks); dropTopCta(blocks); }
   let title = plain(meta.title);
   const at = blocks.slice(0, 2).findIndex((b) => b.t === 'h' && b.l === 1);
   const lead = blocks[at];
@@ -29,7 +99,9 @@ function split(rec: PageRecord | null, meta: IndexItem) {
     title = plain(lead.h);
     blocks.splice(at, 1);
   }
-  return { title, blocks };
+  fixOutline(blocks);
+  if (aside) fixOutline(aside);
+  return { title, blocks, aside };
 }
 
 function crumbsFor(meta: IndexItem): [string, string][] {
@@ -51,7 +123,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { title, blocks } = split(rec, meta);
   const firstP = blocks.find((b) => b.t === 'p' && plain(b.h).length > 40);
   const description = (meta.excerpt && plain(meta.excerpt).replace(/\s*\[…\]\s*$/, '…')) || (firstP && firstP.t === 'p' && plain(firstP.h).slice(0, 180)) || undefined;
-  const full = `${title} | Resolute Elevator`;
+  // posts keep their own headline for the search-result title; long ones drop the brand suffix so they are not cut off
+  const seoTitle = meta.kind === 'post' && plain(meta.title) ? plain(meta.title) : title;
+  const clip = (t: string) => (t.length <= 65 ? t : `${t.slice(0, 64).replace(/\s+\S*$/, '')}…`);
+  const full = seoTitle.length > 50 ? clip(seoTitle) : `${seoTitle} | Resolute Elevator`;
   const image = meta.img ? { url: meta.img } : { url: '/og.png', width: 1200, height: 630 };
   const post = meta.kind === 'post';
   const when = post && meta.date ? new Date(meta.date) : null;
@@ -82,7 +157,7 @@ export default async function Page({ params }: Props) {
   const isBlog = path === '/blog';
   const isProjects = path === '/projects';
   const rec = record(path);
-  const { title, blocks } = split(rec, meta);
+  const { title, blocks, aside } = split(rec, meta);
   const crumbs = crumbsFor(meta);
 
   const list = isBlog ? withThumb(posts()) : isProjects ? withThumb(projects()) : null;
@@ -111,16 +186,16 @@ export default async function Page({ params }: Props) {
           <div className="wrap">
             <Reveal as="p" className="sub lead-sub">{isBlog ? BLOG_INTRO : PROJECTS_INTRO}</Reveal>
             {isBlog ? (
-              <div className="pcs">{list.map((p, i) => <PostCard p={p} i={i} key={p.path} />)}</div>
+              <div className="pcs">{list.map((p, i) => <PostCard p={p} i={i} h="h2" key={p.path} />)}</div>
             ) : (
-              <div className="pj-grid all">{list.map((p, i) => <ProjectCard p={p} i={i} key={p.path} />)}</div>
+              <div className="pj-grid all">{list.map((p, i) => <ProjectCard p={p} i={i} h="h2" key={p.path} />)}</div>
             )}
           </div>
         </section>
       ) : (
         <section className={`sec pg-sec kind-${meta.kind}`}>
           <div className="wrap">
-            <Sections blocks={blocks} kind={meta.kind} title={title} />
+            <Sections blocks={blocks} kind={meta.kind} title={title} aside={aside} />
           </div>
         </section>
       )}
@@ -131,7 +206,7 @@ export default async function Page({ params }: Props) {
             <div className="head">
               <div>
                 <Reveal className="label">{meta.kind === 'post' ? 'Keep reading' : 'More projects'}</Reveal>
-                <Reveal as="h2" split className="h2 sm">{meta.kind === 'post' ? 'More from the Resolute blog' : 'Explore more of our projects'}</Reveal>
+                <Reveal as="h2" split className="h2 sm hr" delay={100}>{meta.kind === 'post' ? 'More from the Resolute blog' : 'Explore more of our projects'}</Reveal>
               </div>
               <Reveal><a className="btn ghost" href={meta.kind === 'post' ? '/blog' : '/projects'}>{meta.kind === 'post' ? 'All articles' : 'All projects'}</a></Reveal>
             </div>
