@@ -1,0 +1,4 @@
+Contact: mailto:info@resoluteelevator.com
+Expires: 2027-12-10T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://resoluteelevator.com/.well-known/security.txt

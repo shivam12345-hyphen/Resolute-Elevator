@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero';
 import { Arrow } from '@/components/Icons';
 import SmartLink from '@/components/SmartLink';
 
-export const metadata: Metadata = { title: 'Page not found | Resolute Elevator' };
+export const metadata: Metadata = { title: 'Page not found | Resolute Elevator', robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (

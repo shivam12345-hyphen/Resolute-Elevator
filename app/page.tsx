@@ -10,8 +10,9 @@ import Picker from '@/components/v3/Picker';
 import ContactForm from '@/components/v3/ContactForm';
 import Footer from '@/components/Footer';
 import Modals from '@/components/Modals';
-import { footer as siteFooter, DESIGN_STUDIO, PROJECTS_URL, CONSULT_URL, PHONE_HREF } from '@/components/data';
+import { DESIGN_STUDIO, PROJECTS_URL, CONSULT_URL, PHONE_HREF } from '@/components/data';
 import { SITE_URL } from '@/lib/site';
+import { graph, ld, faqPage, ORG_ID, SITE_ID } from '@/lib/seo';
 import type { CSSVars } from '@/lib/types';
 import {
   UP, PHONE, EMAIL, ADDRESS, clients, stats, steps, deliverables,
@@ -63,24 +64,18 @@ const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
 const HERO_VIDEO = '/video/resolute-website.mp4';
 const HERO_POSTER = '/video/resolute-website-poster.jpg';
 
-// Structured data for search engines: who the company is and where it is on the web.
-const ORG = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Resolute Elevator',
-  url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
-  email: EMAIL,
-  address: { '@type': 'PostalAddress', addressLocality: 'Burlington', addressRegion: 'NC', addressCountry: 'US' },
-  sameAs: siteFooter.social.map(([, href]) => href),
-};
+// Structured data: the organization and website are in the root layout; the home page adds its FAQ so answer engines can quote it.
+const HOME_LD = graph(
+  { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: 'Resolute Elevator | Innovative Elevator Solutions in Burlington, NC', isPartOf: { '@id': SITE_ID }, about: { '@id': ORG_ID }, inLanguage: 'en-US' },
+  faqPage(faqs.map(([q, a]) => [q, a] as [string, string]), '/'),
+);
 
 export default function Home() {
   // the poster is the largest image on first paint: fetch it first
   preload(HERO_POSTER, { as: 'image', fetchPriority: 'high' });
   return (
     <main id="top" className="v3">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(HOME_LD) }} />
       <Modals />
       <Nav />
       <SiteFX />

@@ -6,6 +6,7 @@ import Sections from '@/components/Sections';
 import Reveal from '@/components/Reveal';
 import { PostCard, ProjectCard } from '@/components/Cards';
 import { byPath, index, plain, posts, projects, record, fmtDate, withThumb } from '@/lib/content';
+import { ld, pageGraph, SEO_TITLES } from '@/lib/seo';
 import type { ContentBlock, IndexItem, PageRecord } from '@/lib/types';
 
 type Props = { params: Promise<{ slug: string[] }> };
@@ -115,16 +116,30 @@ function crumbsFor(meta: IndexItem): [string, string][] {
   return [];
 }
 
+// A search-result description: the page's own summary when it is clean, otherwise its first real paragraph,
+// cut at a word or sentence end so it fits in about 155 characters.
+const clipText = (t: string, max = 155) => {
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return stop > 80 ? cut.slice(0, stop + 1) : `${cut.replace(/\s+\S*$/, '')}…`;
+};
+function describe(meta: IndexItem, blocks: ContentBlock[]) {
+  const ex = plain(meta.excerpt || '');
+  const messy = !ex || /\[…\]|…$|\bHome\b/.test(ex) || ex.length < 50;
+  if (!messy) return clipText(ex);
+  const p = blocks.find((b) => b.t === 'p' && plain(b.h).length > 60);
+  return p && p.t === 'p' ? clipText(plain(p.h)) : ex ? clipText(ex.replace(/\s*\[…\]\s*$/, '')) : undefined;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const meta = byPath('/' + slug.join('/'));
   if (!meta) return {};
   const rec = record(meta.path);
   const { title, blocks } = split(rec, meta);
-  const firstP = blocks.find((b) => b.t === 'p' && plain(b.h).length > 40);
-  const description = (meta.excerpt && plain(meta.excerpt).replace(/\s*\[…\]\s*$/, '…')) || (firstP && firstP.t === 'p' && plain(firstP.h).slice(0, 180)) || undefined;
-  // posts keep their own headline for the search-result title; long ones drop the brand suffix so they are not cut off
-  const seoTitle = meta.kind === 'post' && plain(meta.title) ? plain(meta.title) : title;
+  const description = describe(meta, blocks);
+  const seoTitle = SEO_TITLES[meta.path] || (meta.kind === 'post' && plain(meta.title) ? plain(meta.title) : title);
   const clip = (t: string) => (t.length <= 65 ? t : `${t.slice(0, 64).replace(/\s+\S*$/, '')}…`);
   const full = seoTitle.length > 50 ? clip(seoTitle) : `${seoTitle} | Resolute Elevator`;
   const image = meta.img ? { url: meta.img } : { url: '/og.png', width: 1200, height: 630 };
@@ -171,8 +186,11 @@ export default async function Page({ params }: Props) {
     more = Array.from({ length: n }, (_, k) => all[(at + 1 + k) % all.length]).filter((x) => x.path !== path);
   }
 
+  const jsonLd = pageGraph(meta, { title, description: describe(meta, blocks), crumbs, blocks });
+
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(jsonLd) }} />
       <PageHero
         title={isProjects ? 'Our Projects' : title}
         kicker={meta.kind === 'post' ? 'Blog' : meta.kind === 'project' ? 'Project' : undefined}

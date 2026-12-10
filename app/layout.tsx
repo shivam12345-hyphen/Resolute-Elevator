@@ -3,6 +3,7 @@ import './theme.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SITE_NAME, SITE_URL, NOINDEX } from '@/lib/site';
+import { graph, ld, ORGANIZATION, WEBSITE } from '@/lib/seo';
 
 const TITLE = 'Resolute Elevator | Innovative Elevator Solutions in Burlington, NC';
 const DESCRIPTION =
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   applicationName: SITE_NAME,
-  alternates: { canonical: '/' },
   openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_US', url: '/', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
   robots: NOINDEX ? { index: false, follow: false } : { index: true, follow: true },
   formatDetection: { telephone: false },
+  alternates: { canonical: '/', types: { 'text/plain': [{ url: '/llms.txt', title: 'LLM-readable summary' }] } },
 };
 
 export const viewport: Viewport = {
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preload" href="/fonts/red-hat-display-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(graph(ORGANIZATION, WEBSITE)) }} />
         {children}
       </body>
     </html>
