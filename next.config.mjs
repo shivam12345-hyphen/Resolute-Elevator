@@ -28,7 +28,12 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return Object.entries(aliases).map(([source, destination]) => ({ source, destination, permanent: true }));
+    // Careers and the job application live on the existing employment site for now, so these go straight there.
+    const employment = [
+      { source: '/careers', destination: 'https://darkturquoise-lion-454149.hostingersite.com/careers/', permanent: false },
+      { source: '/apply-at-resolute-elevator', destination: 'https://darkturquoise-lion-454149.hostingersite.com/apply-at-resolute-elevator/', permanent: false },
+    ];
+    return [...employment, ...Object.entries(aliases).map(([source, destination]) => ({ source, destination, permanent: true }))];
   },
   async headers() {
     return [

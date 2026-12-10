@@ -61,6 +61,7 @@ export const nav: NavItem[] = [
     { items: [
       ['Mission and Purpose', u('/mission-and-purpose')],
       ['Our Values & Team', u('/our-values')],
+      ['Careers', 'https://darkturquoise-lion-454149.hostingersite.com/careers/'],
       ['Contact Us', u('/contact-us')],
     ] },
   ] },

@@ -195,7 +195,7 @@ export default async function Page({ params }: Props) {
       ) : (
         <section className={`sec pg-sec kind-${meta.kind}`}>
           <div className="wrap">
-            <Sections blocks={blocks} kind={meta.kind} title={title} aside={aside} />
+            <Sections blocks={blocks} kind={meta.kind} title={title} aside={aside} serviceCta={path === '/about-us/service'} />
           </div>
         </section>
       )}

@@ -209,7 +209,7 @@ export default function Home() {
       <section className="sec bg-w pk-sec">
         <div className="wrap">
           <Reveal className="label">Systems library</Reveal>
-          <WordReveal as="h2" className="h2 hr" split delay={100}>Three systems, compared honestly</WordReveal>
+          <WordReveal as="h2" className="h2 hr" split delay={100}>One System, Two Solutions</WordReveal>
           <Reveal as="p" className="sub wide" delay={200}>Every system has a best use. Here is how they stack up, before anyone tries to sell you one.</Reveal>
           <Reveal className="pk-in"><Picker /></Reveal>
         </div>

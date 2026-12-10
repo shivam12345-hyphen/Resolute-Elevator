@@ -21,7 +21,7 @@ export default function Picker() {
               <h3>{x.t}</h3>
               <p>{x.d}</p>
               <dl>{x.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-              <SmartLink className="btn red" href="#contact">Talk to us about this system</SmartLink>
+              <SmartLink className="btn red" href="#contact">{i === 0 ? "Talk to us about this system" : "Talk to us about this solution"}</SmartLink>
             </div>
           </article>
         ))}

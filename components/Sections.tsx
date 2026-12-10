@@ -1,4 +1,6 @@
 import Blocks, { H } from './Blocks';
+import SmartLink from './SmartLink';
+import { PHONE, PHONE_HREF } from './data';
 import { sectionize, prep } from '../lib/layout';
 import type { ContentBlock, Kind, Section } from '../lib/types';
 
@@ -51,7 +53,20 @@ function Body({ list, titled, title }: { list: Section[]; titled: boolean; title
 //  - Pages with a sidebar (as on the original site): links card + call-to-action card on the left, the page on
 //    the right, and the "how it works" steps and closing call-to-action full width underneath.
 //  - Everything else: a stack of sections, everything on one left edge.
-export default function Sections({ blocks, kind, title, aside }: { blocks: ContentBlock[]; kind: Kind; title?: string; aside?: ContentBlock[] | null }) {
+// Service Calls page: the sidebar call-to-action is two buttons, a direct line for emergencies and the service request form.
+function ServiceCta() {
+  return (
+    <div className="pa-cta pa-svc">
+      <a className="btn red svc-em" href={PHONE_HREF}>
+        <span>Emergency Service</span>
+        <small>{PHONE}</small>
+      </a>
+      <SmartLink className="btn svc-sch" href="/schedule-service/">Schedule Service</SmartLink>
+    </div>
+  );
+}
+
+export default function Sections({ blocks, kind, title, aside, serviceCta = false }: { blocks: ContentBlock[]; kind: Kind; title?: string; aside?: ContentBlock[] | null; serviceCta?: boolean }) {
   if (kind === 'post') {
     return (
       <article className="pg rd">
@@ -71,8 +86,9 @@ export default function Sections({ blocks, kind, title, aside }: { blocks: Conte
       <div className="pg-page">
         <div className="pg-wrap">
           <aside className="pg-aside" aria-label="Related links">
+            {serviceCta && <ServiceCta />}
             <div className="pa-menu"><Blocks blocks={aside.slice(0, 2)} title={title} /></div>
-            <div className="pa-cta"><Blocks blocks={aside.slice(2)} title={title} /></div>
+            {!serviceCta && <div className="pa-cta"><Blocks blocks={aside.slice(2)} title={title} /></div>}
           </aside>
           <article className={`pg ${mode} pg-main`}>
             <Body list={head} titled={titled} title={title} />

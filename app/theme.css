@@ -162,6 +162,8 @@ html.lenis,html.lenis body{height:auto}
 .pg.secs .flow .pg-h3{font-size:clamp(18px,1.5vw,21px);line-height:1.25}
 .pg.secs .flow .pg-h4{font-size:17px}
 .pg.secs .flow .fig-one .fig{margin-inline:0;max-width:100%!important}
+/* Portrait pictures (e.g. the modernization brochure cover) keep a modest size so they stay sharp instead of stretching to the column */
+.pg.secs .flow .fig-one.portrait .fig{max-width:320px!important}
 .pg.secs .flow>:is(.fig-row,.tbl,.vid,.embed){max-width:none}
 .pg.secs .flow>.accs{max-width:none}
 .pg .fig img{border-radius:18px}
@@ -268,6 +270,12 @@ html[data-theme=dark] .pa-cta{background:#0d0e10;box-shadow:inset 0 0 0 1px rgba
 .pa-cta .cd :is(h2,h3){font-size:14.5px;font-weight:600;color:#141517;letter-spacing:0}
 .pa-cta .cd .link-arrow{display:none}
 .pa-cta .cd:hover{background:var(--y)}
+/* Service Calls sidebar: emergency line (red) above the schedule-service button */
+.pa-svc{display:grid;gap:12px;padding:22px;position:static}
+.pa-svc .btn{width:100%;min-height:56px;padding:14px 18px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pa-svc .svc-em{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--r);color:#fff}
+.pa-svc .svc-em small{font-size:15px;font-weight:600;letter-spacing:.02em;text-transform:none;opacity:.95}
+.pa-svc .svc-em:hover{background:#fff;color:var(--r)}
 .pa-cta .pg-links{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;border-top:0}
 .pa-cta .pg-links li{border:0}
 .pa-cta .pg-links a{justify-content:center;padding:11px 18px;border-radius:999px;background:#fff;color:#141517;font-size:14.5px;font-weight:600}
