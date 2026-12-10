@@ -66,7 +66,7 @@ const HERO_POSTER = '/video/resolute-website-poster.jpg';
 
 // Structured data: the organization and website are in the root layout; the home page adds its FAQ so answer engines can quote it.
 const HOME_LD = graph(
-  { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: 'Resolute Elevator | Innovative Elevator Solutions in Burlington, NC', isPartOf: { '@id': SITE_ID }, about: { '@id': ORG_ID }, inLanguage: 'en-US' },
+  { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: 'Resolute Elevator | Modular Elevators in Burlington, NC', isPartOf: { '@id': SITE_ID }, about: { '@id': ORG_ID }, inLanguage: 'en-US' },
   faqPage(faqs.map(([q, a]) => [q, a] as [string, string]), '/'),
 );
 

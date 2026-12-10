@@ -5,9 +5,9 @@ import type { ReactNode } from 'react';
 import { SITE_NAME, SITE_URL, NOINDEX } from '@/lib/site';
 import { graph, ld, ORGANIZATION, WEBSITE } from '@/lib/seo';
 
-const TITLE = 'Resolute Elevator | Innovative Elevator Solutions in Burlington, NC';
+const TITLE = 'Resolute Elevator | Modular Elevators in Burlington, NC';
 const DESCRIPTION =
-  'Commercial elevator company in Burlington, NC, offering factory-built modular systems, modernization, and service.';
+  'Burlington, NC elevator company: factory-built modular elevator systems that install in days, plus elevator modernization, maintenance and emergency service.';
 const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: 'Resolute Elevator: Innovative Elevator Solutions' };
 
 export const metadata: Metadata = {

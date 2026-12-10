@@ -19,6 +19,12 @@ export const SEO_TITLES: Record<string, string> = {
   '/projects/broughton-high-school-modernization': 'Broughton High School Elevator Modernization',
 };
 
+// Hand-written search descriptions for pages whose own text makes a poor one.
+export const SEO_DESCRIPTIONS: Record<string, string> = {
+  '/faqs': 'Answers about Resolute modular elevators: building codes, capacities from 2,100 to 5,000 lb, power needs, installation timing, and how to get project drawings and a quote.',
+  '/projects': 'Elevator projects by Resolute Elevator: factory-built modular elevators and modernizations for hotels, schools, universities, government and commercial buildings across North Carolina.',
+};
+
 export const abs = (p: string) => (/^https?:\/\//i.test(p) ? p : SITE_URL + (p.startsWith('/') ? p : `/${p}`));
 
 export const ORG_ID = `${SITE_URL}/#organization`;

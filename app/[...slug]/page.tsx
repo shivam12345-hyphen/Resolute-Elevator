@@ -6,7 +6,7 @@ import Sections from '@/components/Sections';
 import Reveal from '@/components/Reveal';
 import { PostCard, ProjectCard } from '@/components/Cards';
 import { byPath, index, plain, posts, projects, record, fmtDate, withThumb } from '@/lib/content';
-import { ld, pageGraph, SEO_TITLES } from '@/lib/seo';
+import { ld, pageGraph, SEO_DESCRIPTIONS, SEO_TITLES } from '@/lib/seo';
 import type { ContentBlock, IndexItem, PageRecord } from '@/lib/types';
 
 type Props = { params: Promise<{ slug: string[] }> };
@@ -124,12 +124,21 @@ const clipText = (t: string, max = 155) => {
   const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
   return stop > 80 ? cut.slice(0, stop + 1) : `${cut.replace(/\s+\S*$/, '')}…`;
 };
+const FILLER = /^(our professional crew|are you ready|we look forward|click |contact us|schedule |download )/i;
 function describe(meta: IndexItem, blocks: ContentBlock[]) {
-  const ex = plain(meta.excerpt || '');
-  const messy = !ex || /\[…\]|…$|\bHome\b/.test(ex) || ex.length < 50;
-  if (!messy) return clipText(ex);
-  const p = blocks.find((b) => b.t === 'p' && plain(b.h).length > 60);
-  return p && p.t === 'p' ? clipText(plain(p.h)) : ex ? clipText(ex.replace(/\s*\[…\]\s*$/, '')) : undefined;
+  if (SEO_DESCRIPTIONS[meta.path]) return SEO_DESCRIPTIONS[meta.path];
+  const ex = plain(meta.excerpt || '').replace(/\s*\[…\]\s*$/, '');
+  const messy = !ex || /…$|\bHome\b/.test(ex) || ex.length < 50;
+  let text = messy ? '' : ex;
+  // too short for a search result: carry on with the following paragraphs until it is a useful length
+  for (const b of blocks) {
+    if (text.length >= 110) break;
+    if (b.t !== 'p') continue;
+    const t = plain(b.h);
+    if (t.length < 40 || FILLER.test(t) || text.includes(t.slice(0, 40))) continue;
+    text = text ? `${text} ${t}` : t;
+  }
+  return text ? clipText(text) : undefined;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -140,8 +149,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { title, blocks } = split(rec, meta);
   const description = describe(meta, blocks);
   const seoTitle = SEO_TITLES[meta.path] || (meta.kind === 'post' && plain(meta.title) ? plain(meta.title) : title);
-  const clip = (t: string) => (t.length <= 65 ? t : `${t.slice(0, 64).replace(/\s+\S*$/, '')}…`);
-  const full = seoTitle.length > 50 ? clip(seoTitle) : `${seoTitle} | Resolute Elevator`;
+  // brand suffix only when it is not already in the title and the whole thing fits in about 60 characters
+  const BRAND = 'Resolute Elevator';
+  const clip = (t: string) => (t.length <= 60 ? t : `${t.slice(0, 59).replace(/\s+\S*$/, '')}…`);
+  const full = /resolute elevator/i.test(seoTitle) || `${seoTitle} | ${BRAND}`.length > 60 ? clip(seoTitle) : `${seoTitle} | ${BRAND}`;
   const image = meta.img ? { url: meta.img } : { url: '/og.png', width: 1200, height: 630 };
   const post = meta.kind === 'post';
   const when = post && meta.date ? new Date(meta.date) : null;
