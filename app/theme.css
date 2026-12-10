@@ -163,7 +163,8 @@ html.lenis,html.lenis body{height:auto}
 .pg.secs .flow .pg-h4{font-size:17px}
 .pg.secs .flow .fig-one .fig{margin-inline:0;max-width:100%!important}
 /* Portrait pictures (e.g. the modernization brochure cover) keep a modest size so they stay sharp instead of stretching to the column */
-.pg.secs .flow .fig-one.portrait .fig{max-width:320px!important}
+.pg.secs .flow .fig-one.portrait .fig{max-width:200px!important}
+.pg .fig-one.portrait .fig img{border-radius:0}
 .pg.secs .flow>:is(.fig-row,.tbl,.vid,.embed){max-width:none}
 .pg.secs .flow>.accs{max-width:none}
 .pg .fig img{border-radius:18px}
